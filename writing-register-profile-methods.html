@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI-Powered Academic: Writing Register Diagnostic Tool Methods</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family:'Inter',sans-serif; background:#f8fafc; color:#1e293b }
+    .nav-link { transition:color .3s,border-color .3s,background-color .3s; border-bottom:2px solid transparent; cursor:pointer; border-radius: 4px; }
+    .nav-link.active,.nav-link:hover { color:#0369a1; border-bottom-color:#0369a1; background-color: rgba(3, 105, 161, 0.1); }
+    .nav-link:focus, button:focus, a:focus { outline: 3px solid #0369a1; outline-offset: 2px; }
+    .section-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,.05); }
+    .method-list li { margin-top:.65rem; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+  <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+    <a href="index.html" class="text-xl font-bold text-sky-700 cursor-pointer" tabindex="0">The AI-Powered Academic</a>
+    <div class="hidden md:flex space-x-4">
+      <a href="index.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Home</a>
+      <a href="integration.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Integration</a>
+      <a href="ai-literacy.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Literacy</a>
+      <a href="prompting.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Prompting</a>
+      <a href="research.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Research</a>
+      <a href="teaching.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Teaching</a>
+      <a href="ai-platforms.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Platforms</a>
+      <a href="writing-register-profile-methods.html" class="nav-link text-slate-600 px-3 py-2 rounded-md active">Writing Tool</a>
+      <a href="toolkit.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Toolkit</a>
+      <a href="ethics.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Ethics</a>
+    </div>
+    <button id="mobile-menu-button" class="md:hidden p-2 text-slate-500 hover:text-sky-700">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden px-3 pb-3 space-y-1">
+    <a href="index.html" class="nav-link block px-3 py-2 w-full text-left">Home</a>
+    <a href="integration.html" class="nav-link block px-3 py-2 w-full text-left">AI Integration</a>
+    <a href="ai-literacy.html" class="nav-link block px-3 py-2 w-full text-left">AI Literacy</a>
+    <a href="prompting.html" class="nav-link block px-3 py-2 w-full text-left">Prompting</a>
+    <a href="research.html" class="nav-link block px-3 py-2 w-full text-left">Research</a>
+    <a href="teaching.html" class="nav-link block px-3 py-2 w-full text-left">Teaching</a>
+    <a href="ai-platforms.html" class="nav-link block px-3 py-2 w-full text-left">AI Platforms</a>
+    <a href="writing-register-profile-methods.html" class="nav-link block px-3 py-2 w-full text-left">Writing Tool</a>
+    <a href="toolkit.html" class="nav-link block px-3 py-2 w-full text-left">Toolkit</a>
+    <a href="ethics.html" class="nav-link block px-3 py-2 w-full text-left">Ethics</a>
+  </div>
+</header>
+
+<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <section class="bg-black text-white rounded-xl p-8 sm:p-12 mb-8">
+    <p class="text-sky-300 uppercase tracking-wide text-sm font-semibold mb-3">Methods and provenance</p>
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4">How the Writing Register Diagnostic Tool comparison profiles were constructed</h1>
+    <p class="max-w-4xl text-slate-200 leading-relaxed">
+      This page summarises the construction of the public AI-style comparison profiles used by the Writing Register Diagnostic Tool. The profiles are intended for transparent, descriptive comparison of selected writing features. They should not be used for authorship claims, disciplinary claims or scoring writing quality.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="https://tony-myers.github.io/writing-register-diagnostic-tool/" class="inline-flex items-center justify-center rounded-md bg-sky-600 px-5 py-3 font-semibold text-white hover:bg-sky-500">
+        Open the Writing Register Diagnostic Tool
+      </a>
+      <a href="index.html" class="inline-flex items-center justify-center rounded-md border border-slate-400 px-5 py-3 font-semibold text-white hover:bg-white/10">
+        Back to education site home
+      </a>
+    </div>
+  </section>
+
+  <section class="section-card p-6 sm:p-8 mb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_.75fr] gap-6 items-stretch">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-3">Writing Register Diagnostic Tool</h2>
+        <p class="text-slate-700 leading-relaxed">
+          The tool compares measurable writing features with curated AI-style comparison profiles. It runs in the browser, so text is analysed client-side rather than being uploaded to a server. The comparison profiles are corpus-derived benchmarks for style reflection, not judgements about who or what wrote a document.
+        </p>
+        <p class="text-slate-700 leading-relaxed mt-4">
+          The tool is not an AI detector, not an authorship classifier, not a plagiarism tool and not a quality score.
+        </p>
+      </div>
+      <a href="https://tony-myers.github.io/writing-register-diagnostic-tool/" class="block rounded-xl border border-sky-200 bg-sky-50 p-6 hover:bg-sky-100 transition-colors">
+        <p class="text-sm font-semibold uppercase tracking-wide text-sky-700 mb-2">Open the tool</p>
+        <h3 class="text-xl font-bold text-sky-900 mb-2">Writing Register Diagnostic Tool</h3>
+        <p class="text-slate-700 text-sm leading-relaxed">Compare a document's measurable writing features with curated AI-style profiles in a client-side browser tool.</p>
+        <p class="mt-4 font-semibold text-sky-800">Launch the tool →</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-card p-6 sm:p-8 mb-8">
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">Corpus construction</h2>
+    <ul class="method-list list-disc pl-6 text-slate-700 leading-relaxed">
+      <li>AI outputs were generated using standardised prompt templates so that models were compared across the same broad writing tasks.</li>
+      <li>The tasks covered academic explanatory or argumentative writing, empirical summary, feedback or evaluative writing, and professional email writing.</li>
+      <li>Outputs were collected from multiple AI systems. The public default uses a cloud frontier subset, while a broader all-models reference is retained as an exploratory comparison.</li>
+      <li>Raw files were preserved separately as immutable source material.</li>
+      <li>A quality-controlled derivative corpus was created for analysis. Wrong-task outputs, truncations, placeholders and encoding artefacts were flagged, corrected where appropriate, or excluded before modelling.</li>
+      <li>The public profile values are therefore based on an audited derivative corpus, not on unfiltered raw AI responses.</li>
+    </ul>
+  </section>
+
+  <section class="section-card p-6 sm:p-8 mb-8">
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">Metrics used in the public profile</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-lg bg-slate-50 border border-slate-200 p-5">
+        <h3 class="font-bold text-slate-800 mb-2">Public/default metrics</h3>
+        <ul class="list-disc pl-5 text-slate-700 leading-relaxed">
+          <li>Article opener sentences, expressed as a percentage of sentences.</li>
+          <li>Hedges per 1,000 words.</li>
+          <li>Sentence-length standard deviation.</li>
+        </ul>
+      </div>
+      <div class="rounded-lg bg-amber-50 border border-amber-200 p-5">
+        <h3 class="font-bold text-slate-800 mb-2">Contextual/caution metrics</h3>
+        <ul class="list-disc pl-5 text-slate-700 leading-relaxed">
+          <li>Type-token ratio, treated as length-sensitive.</li>
+          <li>Paragraph length, treated as strongly dependent on document length and prompt form.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-slate-700 leading-relaxed mt-5">
+      These metrics are descriptive style features. They may support reflection on register, rhetorical patterning and measurable surface choices, but they are not authorship evidence and are not exhaustive accounts of writing quality.
+    </p>
+  </section>
+
+  <section class="section-card p-6 sm:p-8 mb-8">
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">Bayesian modelling</h2>
+    <ul class="method-list list-disc pl-6 text-slate-700 leading-relaxed">
+      <li>Models were fitted in <span class="font-semibold">brms</span> and Stan.</li>
+      <li>Model structures included fixed-additive models, partial-pooling models and length-adjusted models where document length was a plausible source of variation.</li>
+      <li>The <span class="font-semibold">cloud_frontier</span> profile set was chosen as the recommended default reference because it gives a narrower, current public comparison set based on the sampled cloud frontier models.</li>
+      <li>The <span class="font-semibold">all_models</span> profile set was retained as a broader and more exploratory reference, not as a stronger benchmark.</li>
+      <li>Posterior expected summaries were used for profile centres.</li>
+      <li>Posterior predictive summaries were used for document-level comparison bands, so users see a plausible range of document variation rather than a single fixed target.</li>
+      <li>Model checks included Rhat, effective sample size, divergent transitions, treedepth warnings, posterior predictive checks and Pareto-k cautions for approximate leave-one-out comparison.</li>
+    </ul>
+  </section>
+
+  <section class="section-card p-6 sm:p-8 mb-8">
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">Limitations</h2>
+    <ul class="method-list list-disc pl-6 text-slate-700 leading-relaxed">
+      <li>The corpus is provisional and limited to the sampled models, prompts and writing tasks.</li>
+      <li>The profile values should not be treated as universal averages of AI writing.</li>
+      <li>AI model behaviour changes over time, and updated models may produce writing with different measurable features.</li>
+      <li>The metrics are partial and interpretable by design. They do not capture all aspects of register, genre, argument, evidence use, clarity or quality.</li>
+      <li>Document upload extraction quality may vary. TXT, Markdown, DOCX and text-based PDF files are supported by the browser tool, but scanned or image-only PDFs may not contain extractable text.</li>
+      <li>Similarity to a profile does not show that a document was written by AI; distance from a profile does not show that it was not written by AI.</li>
+    </ul>
+  </section>
+
+  <section class="rounded-xl border border-slate-300 bg-slate-100 p-6 sm:p-8">
+    <h2 class="text-xl font-bold text-slate-800 mb-3">Suggested citation/provenance line</h2>
+    <p class="text-slate-700 leading-relaxed">
+      Profile version: curated public AI-style profiles, May 2026. Corpus-derived and Bayesian modelled; public app values are provisional.
+    </p>
+  </section>
+
+  <div class="text-center mt-8">
+    <a href="index.html" class="px-4 py-2 bg-slate-200 rounded hover:bg-slate-300">← Back to Home</a>
+  </div>
+</main>
+
+<footer class="bg-slate-800 text-white py-6 text-center text-sm">
+  Tony Myers © 2026
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+    });
+  }
+});
+</script>
+
+</body>
+</html>
