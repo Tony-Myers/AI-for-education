@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The AI-Powered Academic: Writing Register Diagnostic Tool Methods</title>
+  <title>The AI-Powered Academic: How the AI-style comparison profiles were constructed</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,9 +55,9 @@
 <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
   <section class="bg-black text-white rounded-xl p-8 sm:p-12 mb-8">
     <p class="text-sky-300 uppercase tracking-wide text-sm font-semibold mb-3">Methods and provenance</p>
-    <h1 class="text-3xl sm:text-4xl font-bold mb-4">How the Writing Register Diagnostic Tool comparison profiles were constructed</h1>
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4">How the AI-style comparison profiles were constructed</h1>
     <p class="max-w-4xl text-slate-200 leading-relaxed">
-      This page summarises the construction of the public AI-style comparison profiles used by the Writing Register Diagnostic Tool. The profiles are intended for transparent, descriptive comparison of selected writing features. They should not be used for authorship claims, disciplinary claims or scoring writing quality.
+      The Writing Register Diagnostic Tool does not attempt to determine whether a document was written by AI. Instead, it compares selected measurable features of a submitted document with task-specific reference profiles derived from a documented corpus of AI-generated writing.
     </p>
     <div class="mt-6 flex flex-wrap gap-3">
       <a href="https://tony-myers.github.io/writing-register-diagnostic-tool/" class="inline-flex items-center justify-center rounded-md bg-sky-600 px-5 py-3 font-semibold text-white hover:bg-sky-500">
@@ -70,84 +70,54 @@
   </section>
 
   <section class="section-card p-6 sm:p-8 mb-8">
-    <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_.75fr] gap-6 items-stretch">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-800 mb-3">Writing Register Diagnostic Tool</h2>
-        <p class="text-slate-700 leading-relaxed">
-          The tool compares measurable writing features with curated AI-style comparison profiles. It runs in the browser, so text is analysed client-side rather than being uploaded to a server. The comparison profiles are corpus-derived benchmarks for style reflection, not judgements about who or what wrote a document.
-        </p>
-        <p class="text-slate-700 leading-relaxed mt-4">
-          The tool is not an AI detector, not an authorship classifier, not a plagiarism tool and not a quality score.
-        </p>
-      </div>
-      <a href="https://tony-myers.github.io/writing-register-diagnostic-tool/" class="block rounded-xl border border-sky-200 bg-sky-50 p-6 hover:bg-sky-100 transition-colors">
-        <p class="text-sm font-semibold uppercase tracking-wide text-sky-700 mb-2">Open the tool</p>
-        <h3 class="text-xl font-bold text-sky-900 mb-2">Writing Register Diagnostic Tool</h3>
-        <p class="text-slate-700 text-sm leading-relaxed">Compare a document's measurable writing features with curated AI-style profiles in a client-side browser tool.</p>
-        <p class="mt-4 font-semibold text-sky-800">Launch the tool →</p>
-      </a>
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">Purpose of the comparison</h2>
+    <div class="space-y-4 text-slate-700 leading-relaxed">
+      <p>The Writing Register Diagnostic Tool does not attempt to determine whether a document was written by AI. Instead, it compares selected measurable features of a submitted document with task-specific reference profiles derived from a documented corpus of AI-generated writing.</p>
+      <p>The purpose is descriptive rather than forensic: to help users reflect on how a text compares with recurrent patterns observed in a curated AI-output corpus.</p>
     </div>
   </section>
 
   <section class="section-card p-6 sm:p-8 mb-8">
     <h2 class="text-2xl font-bold text-slate-800 mb-4">Corpus construction</h2>
-    <ul class="method-list list-disc pl-6 text-slate-700 leading-relaxed">
-      <li>AI outputs were generated using standardised prompt templates so that models were compared across the same broad writing tasks.</li>
-      <li>The tasks covered academic explanatory or argumentative writing, empirical summary, feedback or evaluative writing, and professional email writing.</li>
-      <li>Outputs were collected from multiple AI systems. The public default uses a cloud frontier subset, while a broader all-models reference is retained as an exploratory comparison.</li>
-      <li>Raw files were preserved separately as immutable source material.</li>
-      <li>A quality-controlled derivative corpus was created for analysis. Wrong-task outputs, truncations, placeholders and encoding artefacts were flagged, corrected where appropriate, or excluded before modelling.</li>
-      <li>The public profile values are therefore based on an audited derivative corpus, not on unfiltered raw AI responses.</li>
-    </ul>
+    <div class="space-y-4 text-slate-700 leading-relaxed">
+      <p>The corpus was constructed by prompting several AI systems to complete the same writing tasks. These tasks were grouped into four broad categories: academic explanatory or argumentative writing, empirical summary, feedback or evaluative writing, and professional email writing.</p>
+      <p>Outputs were collected from multiple systems, including frontier cloud models and a wider set of hosted and open models. The corpus was then quality checked prior to analysis. Obvious wrong-task responses, truncations and encoding artefacts were either excluded or documented within a cleaned derivative corpus, while the raw files were retained separately.</p>
+    </div>
   </section>
 
   <section class="section-card p-6 sm:p-8 mb-8">
-    <h2 class="text-2xl font-bold text-slate-800 mb-4">Metrics used in the public profile</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="rounded-lg bg-slate-50 border border-slate-200 p-5">
-        <h3 class="font-bold text-slate-800 mb-2">Public/default metrics</h3>
-        <ul class="list-disc pl-5 text-slate-700 leading-relaxed">
-          <li>Article opener sentences, expressed as a percentage of sentences.</li>
-          <li>Hedges per 1,000 words.</li>
-          <li>Sentence-length standard deviation.</li>
-        </ul>
-      </div>
-      <div class="rounded-lg bg-amber-50 border border-amber-200 p-5">
-        <h3 class="font-bold text-slate-800 mb-2">Contextual/caution metrics</h3>
-        <ul class="list-disc pl-5 text-slate-700 leading-relaxed">
-          <li>Type-token ratio, treated as length-sensitive.</li>
-          <li>Paragraph length, treated as strongly dependent on document length and prompt form.</li>
-        </ul>
-      </div>
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">Metrics</h2>
+    <div class="space-y-4 text-slate-700 leading-relaxed">
+      <p>The tool uses a small set of interpretable style metrics rather than opaque classification procedures. Current public metrics include article-opening sentence patterns, hedges per 1,000 words and sentence-length variability.</p>
+      <p>Additional contextual metrics, such as type-token ratio and paragraph length, are retained cautiously because they are sensitive to document length and genre variation. These measures should therefore be interpreted as style indicators rather than evidence of authorship or writing quality.</p>
     </div>
-    <p class="text-slate-700 leading-relaxed mt-5">
-      These metrics are descriptive style features. They may support reflection on register, rhetorical patterning and measurable surface choices, but they are not authorship evidence and are not exhaustive accounts of writing quality.
-    </p>
   </section>
 
   <section class="section-card p-6 sm:p-8 mb-8">
     <h2 class="text-2xl font-bold text-slate-800 mb-4">Bayesian modelling</h2>
-    <ul class="method-list list-disc pl-6 text-slate-700 leading-relaxed">
-      <li>Models were fitted in <span class="font-semibold">brms</span> and Stan.</li>
-      <li>Model structures included fixed-additive models, partial-pooling models and length-adjusted models where document length was a plausible source of variation.</li>
-      <li>The <span class="font-semibold">cloud_frontier</span> profile set was chosen as the recommended default reference because it gives a narrower, current public comparison set based on the sampled cloud frontier models.</li>
-      <li>The <span class="font-semibold">all_models</span> profile set was retained as a broader and more exploratory reference, not as a stronger benchmark.</li>
-      <li>Posterior expected summaries were used for profile centres.</li>
-      <li>Posterior predictive summaries were used for document-level comparison bands, so users see a plausible range of document variation rather than a single fixed target.</li>
-      <li>Model checks included Rhat, effective sample size, divergent transitions, treedepth warnings, posterior predictive checks and Pareto-k cautions for approximate leave-one-out comparison.</li>
-    </ul>
+    <div class="space-y-4 text-slate-700 leading-relaxed">
+      <p>The AI-style reference profiles were estimated using Bayesian regression models fitted with <span class="font-semibold">brms</span>, an R package that provides an interface to Stan for Bayesian generalised, non-linear and multilevel modelling. The brms framework supports multilevel modelling through formula syntax similar to lme4, which made it possible to account for variation across both writing tasks and AI systems where appropriate.</p>
+      <p>Two reference scopes were retained. The default public comparison uses a frontier-model reference set because this produced cleaner and more differentiated task profiles. A broader all-models reference set is retained as an exploratory option, although it is not treated as a stronger benchmark merely because it includes a larger number of systems.</p>
+      <p>For each metric, several candidate model structures were compared, including fixed-additive models, partial-pooling models across AI systems and, where appropriate, length-adjusted specifications. The final public profiles favour simpler and more stable model structures. For example, sentence-length variability is modelled using a partial-pooling intercept specification rather than a more complex random-slope structure because the latter introduced avoidable diagnostic concerns within the broader model set.</p>
+      <p>The Bayesian summaries distinguish between the estimated profile centre and the plausible document-level band. The profile centre is based on posterior expected values, whereas document-level bands use posterior predictive summaries. This distinction matters because <span class="font-mono">posterior_epred()</span> summarises expected values, while <span class="font-mono">posterior_predict()</span> incorporates residual or document-level variation and is therefore more appropriate when assessing whether a submitted document appears typical or unusual relative to the reference corpus.</p>
+      <p>Models were evaluated using standard Bayesian workflow diagnostics, including convergence, effective sample size, divergent transitions, treedepth warnings and posterior predictive checks. Where leave-one-out cross-validation was used, Pareto-k diagnostics were interpreted cautiously. High Pareto-k values indicate that the PSIS-LOO approximation may be unreliable and therefore should not be treated mechanically as a basis for model selection.</p>
+      <p>The final public tool therefore reports whether a submitted document falls within, somewhat outside, or substantially outside the document-level band for selected metrics. These labels describe similarity to a corpus-derived AI-style profile on specific measured features. They do not indicate the probability that a text was written by AI.</p>
+    </div>
   </section>
 
   <section class="section-card p-6 sm:p-8 mb-8">
-    <h2 class="text-2xl font-bold text-slate-800 mb-4">Limitations</h2>
-    <ul class="method-list list-disc pl-6 text-slate-700 leading-relaxed">
-      <li>The corpus is provisional and limited to the sampled models, prompts and writing tasks.</li>
-      <li>The profile values should not be treated as universal averages of AI writing.</li>
-      <li>AI model behaviour changes over time, and updated models may produce writing with different measurable features.</li>
-      <li>The metrics are partial and interpretable by design. They do not capture all aspects of register, genre, argument, evidence use, clarity or quality.</li>
-      <li>Document upload extraction quality may vary. TXT, Markdown, DOCX and text-based PDF files are supported by the browser tool, but scanned or image-only PDFs may not contain extractable text.</li>
-      <li>Similarity to a profile does not show that a document was written by AI; distance from a profile does not show that it was not written by AI.</li>
-    </ul>
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">What the tool does not do</h2>
+    <div class="space-y-4 text-slate-700 leading-relaxed">
+      <p>The tool does not detect AI writing, classify authorship or detect plagiarism. It does not judge whether writing is good or bad. Nor does it provide universal averages of AI writing.</p>
+      <p>Model outputs vary across systems, prompts, tasks, genres, document lengths and subsequent human editing. The profiles should therefore be treated as provisional, task-specific comparison benchmarks rather than universal standards.</p>
+    </div>
+  </section>
+
+  <section class="section-card p-6 sm:p-8 mb-8">
+    <h2 class="text-2xl font-bold text-slate-800 mb-4">Privacy</h2>
+    <p class="text-slate-700 leading-relaxed">
+      The analysis is client-side. Text entered into the public tool is processed locally within the browser and is not sent to an external API by the application.
+    </p>
   </section>
 
   <section class="rounded-xl border border-slate-300 bg-slate-100 p-6 sm:p-8">
