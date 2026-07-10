@@ -1,203 +1,175 @@
 <!DOCTYPE html>
-<html lang="en-GB" class="scroll-smooth">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The AI-Powered Academic: Home</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <style>
-    body { font-family:'Inter',sans-serif; background:#f8fafc; color:#1e293b }
-    .nav-link { transition:color .3s,border-color .3s,background-color .3s; border-bottom:2px solid transparent; cursor:pointer; border-radius: 4px; }
-    .nav-link.active,.nav-link:hover { color:#0369a1; border-bottom-color:#0369a1; background-color: rgba(3, 105, 161, 0.1); }
-    .nav-link:focus, button:focus, a:focus { outline: 3px solid #0369a1; outline-offset: 2px; }
-    .platform-link, .tool-link { color:#0369a1 !important; text-decoration:none; }
-    .platform-link:hover, .tool-link:hover { color:#075985 !important; text-decoration:underline; text-decoration-thickness: 2px; }
-    .principle-card,.tool-card { transition:transform .3s,box-shadow .3s }
-    .principle-card:hover,.tool-card:hover { transform:translateY(-5px); box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1) }
-    .hero-img { width: 400px; height: 400px; object-fit: contain; } 
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A practical guide for educators on using generative AI with judgement: AI literacy, prompting, teaching, research, platform choices and ethics. By Tony Myers, Birmingham Newman University.">
+<title>The AI-Powered Academic — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body>
 
-<header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
-  <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-    <a href="index.html" class="text-xl font-bold text-sky-700 cursor-pointer" tabindex="0">The AI-Powered Academic</a>
-    <div class="hidden md:flex space-x-4">
-      <a href="index.html" class="nav-link text-slate-600 px-3 py-2 rounded-md active">Home</a>
-      <a href="integration.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Integration</a>
-      <a href="ai-literacy.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Literacy</a>
-      <a href="prompting.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Prompting</a>
-      <a href="research.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Research</a>
-      <a href="teaching.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Teaching</a>
-      <a href="ai-platforms.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Platforms</a>
-      <a href="writing-register-profile-methods.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Writing Tool</a>
-      <a href="toolkit.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Toolkit</a>
-      <a href="ethics.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Ethics</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">The AI-Powered Academic</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="integration.html">Getting started</a>
+      <a href="ai-literacy.html">AI literacy</a>
+      <a href="prompting.html">Prompting</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="research.html">Research</a>
+      <a href="ai-platforms.html">Platforms</a>
+      <a href="toolkit.html">Toolkit</a>
+      <a href="ethics.html">Ethics</a>
+      <a href="writing-register-profile-methods.html">Writing tool</a>
     </div>
-    <button id="mobile-menu-button" class="md:hidden p-2 text-slate-500 hover:text-sky-700">
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-  </nav>
-  <div id="mobile-menu" class="hidden md:hidden px-3 pb-3 space-y-1">
-    <a href="index.html" class="nav-link block px-3 py-2 w-full text-left">Home</a>
-    <a href="integration.html" class="nav-link block px-3 py-2 w-full text-left">AI Integration</a>
-    <a href="ai-literacy.html" class="nav-link block px-3 py-2 w-full text-left">AI Literacy</a>
-    <a href="prompting.html" class="nav-link block px-3 py-2 w-full text-left">Prompting</a>
-    <a href="research.html" class="nav-link block px-3 py-2 w-full text-left">Research</a>
-    <a href="teaching.html" class="nav-link block px-3 py-2 w-full text-left">Teaching</a>
-    <a href="ai-platforms.html" class="nav-link block px-3 py-2 w-full text-left">AI Platforms</a>
-    <a href="writing-register-profile-methods.html" class="nav-link block px-3 py-2 w-full text-left">Writing Tool</a>
-    <a href="toolkit.html" class="nav-link block px-3 py-2 w-full text-left">Toolkit</a>
-    <a href="ethics.html" class="nav-link block px-3 py-2 w-full text-left">Ethics</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wide-container hero-flex">
+    <div>
+      <p class="section-label">A guide for educators</p>
+      <h1>The AI-Powered Academic</h1>
+      <p class="lead">Generative AI is now part of ordinary academic work, but useful adoption depends on judgement rather than excitement. This guide is designed to help educators decide <em>when</em> AI is appropriate, <em>how</em> to use it responsibly, and <em>where</em> verification, disclosure and data protection are needed.</p>
+      <p class="lead" style="margin-top:16px">Students need strong AI literacy, and staff need the confidence to model careful use. Here you will find curated tools, practical workflows, prompt templates and links to the research and student-facing guides.</p>
+      <div class="hero-actions">
+        <a href="integration.html" class="btn btn-primary">Start here</a>
+        <a href="ai-for-research/index.html" class="btn btn-outline">Research guide</a>
+      </div>
+      <p class="hero-meta">Updated July 2026 · Tony Myers, Birmingham Newman University</p>
+    </div>
+    <div>
+      <img src="images/hero-image.gif" alt="Animated illustration of artificial intelligence in academia" class="hero-img">
+    </div>
   </div>
 </header>
 
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="bg-black text-white rounded-xl p-12 text-center space-y-6">
-    <h2 id="home-title" class="text-4xl font-bold"></h2>
-    <div class="w-auto h-auto mx-auto bg-sky-900/30 rounded-full flex items-center justify-center border-4 border-sky-400/50" style="width: 420px; height: 420px;">
-      <img id="home-hero-img" src="/AI-for-education/images/hero-image.gif" alt="AI in Academia" class="hero-img">
-    </div>
-    <div id="home-subtitle" class="text-left max-w-3xl mx-auto"></div>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-    <a href="integration.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-integration-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-integration-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
-    <a href="ai-literacy.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-literacy-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-literacy-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
-    <a href="prompting.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-prompting-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-prompting-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
-    <a href="research.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-research-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-research-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
-    <a href="teaching.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-teaching-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-teaching-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
-    <a href="ai-platforms.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-platforms-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-platforms-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
-    <div class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 md:col-span-2 lg:col-span-3">
-      <h3 class="text-white font-bold text-lg">Writing Register Diagnostic Tool</h3>
-      <p class="text-slate-300 text-sm mt-2">Compare writing features with curated AI-style profiles. The comparison profiles used by the tool are informed by a documented AI-output corpus and Bayesian modelling workflow.</p>
-      <div class="mt-4 flex flex-wrap gap-4">
-        <a href="https://tony-myers.github.io/writing-register-diagnostic-tool/" class="inline-flex text-sm font-semibold text-sky-100 underline underline-offset-4">Open the tool →</a>
-        <a href="writing-register-profile-methods.html" class="inline-flex text-sm font-semibold text-sky-100 underline underline-offset-4">Read how this tool's AI-style profiles were constructed →</a>
+<main>
+
+<section>
+  <div class="wide-container">
+    <p class="section-label">Three principles</p>
+    <h2>The approach taken throughout this guide</h2>
+    <div class="principles">
+      <div class="principle">
+        <h3>AI is a collaborator, not evidence</h3>
+        <p>Use AI for generation, critique, organisation and transformation. Use scholarly sources, data and expert judgement for evidence.</p>
+      </div>
+      <div class="principle">
+        <h3>Verification is structural</h3>
+        <p>Build checks into prompts, workflows and assessment design instead of treating verification as a final tidy-up.</p>
+      </div>
+      <div class="principle">
+        <h3>Boundaries make AI useful</h3>
+        <p>Clear expectations about permitted use, disclosure and data protection are what turn AI from a risk into a working tool.</p>
       </div>
     </div>
-    <a href="toolkit.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-toolkit-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-toolkit-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
-    <a href="ethics.html" class="bg-slate-700/90 backdrop-blur-sm p-6 rounded border border-slate-500 hover:bg-slate-600/90 transition-colors block">
-      <h3 id="home-btn-ethics-title" class="text-white font-bold text-lg"></h3>
-      <p id="home-btn-ethics-desc" class="text-slate-300 text-sm mt-2"></p>
-    </a>
   </div>
+</section>
 
-  <section class="mt-12 bg-white rounded-xl shadow-lg p-8 border border-slate-100">
-    <h2 class="text-2xl font-bold text-slate-800 mb-3">Related AI Literacy Sites</h2>
-    <p class="text-slate-600 mb-6 max-w-4xl">Move between the staff, research, student and beginner-facing guides. Product features, pricing, model access and privacy settings change frequently, so check current provider documentation before relying on a platform for teaching, research or sensitive work.</p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <a href="ai-for-research/" class="block p-5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 transition-colors">
-        <h3 class="font-bold text-sky-800">Research Guide</h3>
-        <p class="text-sm text-slate-700 mt-2">Secure, verification-first AI use across the research workflow.</p>
+<section>
+  <div class="wide-container">
+    <p class="section-label">Explore the guide</p>
+    <h2>Where to go next</h2>
+    <div class="card-grid">
+      <a href="integration.html" class="tool-card" style="text-decoration:none">
+        <h3>Getting started</h3>
+        <p class="provider">Strategy and integration</p>
+        <p>Why AI belongs in higher education, what changes for pedagogy and assessment, and how to integrate it well.</p>
+        <span class="card-link">Read</span>
       </a>
-      <a href="https://tony-myers.github.io/AI-for-students/" class="block p-5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 transition-colors">
-        <h3 class="font-bold text-emerald-800">Student AI Literacy</h3>
-        <p class="text-sm text-slate-700 mt-2">Student-facing guidance on evidence, verification and judgement.</p>
+      <a href="ai-literacy.html" class="tool-card" style="text-decoration:none">
+        <h3>AI literacy</h3>
+        <p class="provider">Essential skills</p>
+        <p>The knowledge and critical habits academics need: capability, limitation, bias and verification.</p>
+        <span class="card-link">Read</span>
       </a>
-      <a href="https://tony-myers.github.io/AI-for-students/ai-beginners-experience/" class="block p-5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-colors">
-        <h3 class="font-bold text-amber-800">AI for Beginners and Experts by Experience</h3>
-        <p class="text-sm text-slate-700 mt-2">Plain-language support for people unfamiliar with AI.</p>
+      <a href="prompting.html" class="tool-card" style="text-decoration:none">
+        <h3>Prompting</h3>
+        <p class="provider">Frameworks and templates</p>
+        <p>The 7-part prompt framework plus downloadable templates for feedback, tutoring and review.</p>
+        <span class="card-link">Read</span>
+      </a>
+      <a href="teaching.html" class="tool-card" style="text-decoration:none">
+        <h3>Teaching</h3>
+        <p class="provider">Pedagogy in practice</p>
+        <p>Personalisation, assessment, materials, automation, analysis and accessibility — with clear boundaries.</p>
+        <span class="card-link">Read</span>
+      </a>
+      <a href="research.html" class="tool-card" style="text-decoration:none">
+        <h3>Research</h3>
+        <p class="provider">Overview and gateway</p>
+        <p>AI across the research lifecycle, and the route into the full verification-first research guide.</p>
+        <span class="card-link">Read</span>
+      </a>
+      <a href="ai-platforms.html" class="tool-card" style="text-decoration:none">
+        <h3>Platforms</h3>
+        <p class="provider">The landscape</p>
+        <p>A researcher's map of the main generative AI platforms and what to check before trusting one.</p>
+        <span class="card-link">Read</span>
+      </a>
+      <a href="toolkit.html" class="tool-card" style="text-decoration:none">
+        <h3>Toolkit</h3>
+        <p class="provider">Curated tools</p>
+        <p>NotebookLM workflows and a filtered set of academic tools for literature, content and analysis.</p>
+        <span class="card-link">Read</span>
+      </a>
+      <a href="ethics.html" class="tool-card" style="text-decoration:none">
+        <h3>Ethics</h3>
+        <p class="provider">Responsible practice</p>
+        <p>An evaluation checklist for tools and practices, and the wider societal questions AI raises.</p>
+        <span class="card-link">Read</span>
       </a>
     </div>
-  </section>
+
+    <div class="card">
+      <h3>Writing Register Diagnostic Tool</h3>
+      <p>Compare writing features with curated AI-style profiles. The comparison profiles are informed by a documented AI-output corpus and Bayesian modelling workflow — descriptive, not forensic.</p>
+      <p style="margin-top:12px">
+        <a href="https://tony-myers.github.io/writing-register-diagnostic-tool/" class="card-link" style="margin-right:24px">Open the tool</a>
+        <a href="writing-register-profile-methods.html" class="card-link">How the profiles were constructed</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wide-container">
+    <p class="section-label">Companion guides</p>
+    <h2>Related AI literacy sites</h2>
+    <p style="max-width:720px;color:var(--ink-light)">Move between the staff, research, student and beginner-facing guides. Product features, pricing, model access and privacy settings change frequently, so check current provider documentation before relying on a platform for teaching, research or sensitive work.</p>
+    <div class="related-grid">
+      <a href="ai-for-research/index.html">
+        <h3>Research Guide</h3>
+        <p>Secure, verification-first AI use across the research workflow.</p>
+      </a>
+      <a href="https://tony-myers.github.io/AI-for-students/">
+        <h3>Student AI Literacy</h3>
+        <p>Student-facing guidance on evidence, verification and judgement.</p>
+      </a>
+      <a href="https://tony-myers.github.io/AI-for-students/ai-beginners-experience/">
+        <h3>AI for Beginners and Experts by Experience</h3>
+        <p>Plain-language support for people unfamiliar with AI.</p>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <img src="images/Sig_ATB.png" alt="A handwritten signature reading 'all the best Tony'" style="width:180px;height:auto;display:inline-block">
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="bg-slate-800 text-white py-6 text-center text-sm">
-  Tony Myers © 2026
-</footer>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Mobile menu functionality
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileMenuButton && mobileMenu) {
-    mobileMenuButton.addEventListener('click', function() {
-      mobileMenu.classList.toggle('hidden');
-    });
-  }
-
-  // --- START: EDITABLE PAGE CONTENT ---
-  const pageContent = {
-      home: {
-          title: "The AI-Powered Academic",
-subtitle: `
-  <p class="mb-4">
-    Generative AI is now part of ordinary academic work, but useful adoption depends on judgement rather than excitement. This guide is designed to help educators decide <em>when</em> AI is appropriate, <em>how</em> to use it responsibly, and <em>where</em> verification, disclosure and data protection are needed.
-  </p>
-  <p>
-    Students need strong AI literacy, and staff need the confidence to model careful use. Within this site, you will find curated tools, practical workflows, prompt templates and links to the research and student-facing guides.
-  </p>
-  
-  <div style="text-align: center; margin-top: 1.5rem;">
-    <img src="/AI-for-education/images/Sig_ATB.png" 
-         alt="A handwritten signature reading 'all the best Tony'" 
-         style="width: 180px; height: auto; display: inline-block;">
+<footer class="site-footer">
+  <div class="wide-container">
+    Tony Myers © 2026 · Birmingham Newman University · <a href="ai-for-research/index.html">AI for Research</a> · <a href="https://tony-myers.github.io/AI-for-students/">Student AI Literacy</a>
   </div>
-`,
-          heroImageUrl: "/AI-for-education/images/hero-image.gif",
-          buttons: {
-              integration: { title: "AI Integration", description: "Strategic implementation in higher education" },
-              literacy: { title: "AI Literacy", description: "Essential skills for the AI age" },
-              prompting: { title: "Prompt Engineering", description: "Master the art of AI communication" },
-              research: { title: "AI for Research", description: "Use AI as a collaborator, not as evidence" },
-              teaching: { title: "AI for Teaching", description: "Support learning with clear boundaries" },
-              platforms: { title: "AI Platforms", description: "Compare tools and privacy choices" },
-              toolkit: { title: "AI Toolkit", description: "Curated academic tools" },
-              ethics: { title: "Ethical Framework", description: "Responsible AI practices" }
-          }
-      }
-  };
-
-  function populateContent() {
-      const content = pageContent.home;
-      document.getElementById('home-title').innerHTML = content.title;
-      document.getElementById('home-subtitle').innerHTML = content.subtitle;
-      document.getElementById('home-hero-img').src = content.heroImageUrl;
-      document.getElementById('home-btn-integration-title').innerHTML = content.buttons.integration.title;
-      document.getElementById('home-btn-integration-desc').innerHTML = content.buttons.integration.description;
-      document.getElementById('home-btn-literacy-title').innerHTML = content.buttons.literacy.title;
-      document.getElementById('home-btn-literacy-desc').innerHTML = content.buttons.literacy.description;
-      document.getElementById('home-btn-prompting-title').innerHTML = content.buttons.prompting.title;
-      document.getElementById('home-btn-prompting-desc').innerHTML = content.buttons.prompting.description;
-      document.getElementById('home-btn-research-title').innerHTML = content.buttons.research.title;
-      document.getElementById('home-btn-research-desc').innerHTML = content.buttons.research.description;
-      document.getElementById('home-btn-teaching-title').innerHTML = content.buttons.teaching.title;
-      document.getElementById('home-btn-teaching-desc').innerHTML = content.buttons.teaching.description;
-      document.getElementById('home-btn-platforms-title').innerHTML = content.buttons.platforms.title;
-      document.getElementById('home-btn-platforms-desc').innerHTML = content.buttons.platforms.description;
-      document.getElementById('home-btn-toolkit-title').innerHTML = content.buttons.toolkit.title;
-      document.getElementById('home-btn-toolkit-desc').innerHTML = content.buttons.toolkit.description;
-      document.getElementById('home-btn-ethics-title').innerHTML = content.buttons.ethics.title;
-      document.getElementById('home-btn-ethics-desc').innerHTML = content.buttons.ethics.description;
-  }
-  populateContent();
-});
-</script>
+</footer>
 
 </body>
 </html>

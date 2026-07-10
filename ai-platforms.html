@@ -1,152 +1,182 @@
 <!DOCTYPE html>
-<html lang="en-GB" class="scroll-smooth">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The AI-Powered Academic: AI Platforms</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <style>
-    body { font-family:'Inter',sans-serif; background:#f8fafc; color:#1e293b }
-    .nav-link { transition:color .3s,border-color .3s,background-color .3s; border-bottom:2px solid transparent; cursor:pointer; border-radius: 4px; }
-    .nav-link.active,.nav-link:hover { color:#0369a1; border-bottom-color:#0369a1; background-color: rgba(3, 105, 161, 0.1); }
-    .nav-link:focus, button:focus, a:focus { outline: 3px solid #0369a1; outline-offset: 2px; }
-    .platform-link { color:#0369a1 !important; text-decoration:none; }
-    .platform-link:hover { color:#075985 !important; text-decoration:underline; text-decoration-thickness: 2px; }
-    .tool-card { transition:transform .3s,box-shadow .3s }
-    .tool-card:hover { transform:translateY(-5px); box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1) }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A starting map of the main generative AI platforms used in academic workflows — strengths, best uses and what to check before trusting one with your data.">
+<title>The AI-Powered Academic — AI Platforms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body>
 
-<header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
-    <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-        <a href="index.html" class="text-xl font-bold text-sky-700 cursor-pointer" tabindex="0">The AI-Powered Academic</a>
-        <div class="hidden md:flex space-x-4">
-            <a href="index.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Home</a>
-            <a href="integration.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Integration</a>
-            <a href="ai-literacy.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Literacy</a>
-            <a href="prompting.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Prompting</a>
-            <a href="research.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Research</a>
-            <a href="teaching.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Teaching</a>
-            <a href="ai-platforms.html" class="nav-link text-slate-600 px-3 py-2 rounded-md active">AI Platforms</a>
-      <a href="writing-register-profile-methods.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Writing Tool</a>
-            <a href="toolkit.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Toolkit</a>
-            <a href="ethics.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Ethics</a>
-        </div>
-        <button id="mobile-menu-button" class="md:hidden p-2 text-slate-500 hover:text-sky-700">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-    </nav>
-    <div id="mobile-menu" class="hidden md:hidden px-3 pb-3 space-y-1">
-        <a href="index.html" class="nav-link block px-3 py-2 w-full text-left">Home</a>
-        <a href="integration.html" class="nav-link block px-3 py-2 w-full text-left">AI Integration</a>
-        <a href="ai-literacy.html" class="nav-link block px-3 py-2 w-full text-left">AI Literacy</a>
-        <a href="prompting.html" class="nav-link block px-3 py-2 w-full text-left">Prompting</a>
-        <a href="research.html" class="nav-link block px-3 py-2 w-full text-left">Research</a>
-        <a href="teaching.html" class="nav-link block px-3 py-2 w-full text-left">Teaching</a>
-        <a href="ai-platforms.html" class="nav-link block px-3 py-2 w-full text-left">AI Platforms</a>
-    <a href="writing-register-profile-methods.html" class="nav-link block px-3 py-2 w-full text-left">Writing Tool</a>
-        <a href="toolkit.html" class="nav-link block px-3 py-2 w-full text-left">Toolkit</a>
-        <a href="ethics.html" class="nav-link block px-3 py-2 w-full text-left">Ethics</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">The AI-Powered Academic</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="integration.html">Getting started</a>
+      <a href="ai-literacy.html">AI literacy</a>
+      <a href="prompting.html">Prompting</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="research.html">Research</a>
+      <a href="ai-platforms.html" class="active">Platforms</a>
+      <a href="toolkit.html">Toolkit</a>
+      <a href="ethics.html">Ethics</a>
+      <a href="writing-register-profile-methods.html">Writing tool</a>
     </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wide-container">
+    <p class="section-label">The landscape</p>
+    <h1>Core Generative AI Platforms</h1>
+    <p class="lead" style="margin-top:16px">Examples of generative AI platforms commonly used in academic workflows. Treat this as a starting map, not an endorsement or a policy position.</p>
+  </div>
 </header>
 
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="bg-black text-white rounded-xl p-12 text-center space-y-4 mb-8">
-      <h2 class="text-3xl font-bold">Core Generative AI Platforms</h2>
-      <p class="max-w-3xl mx-auto">Examples of generative AI platforms commonly used in academic workflows. Treat this as a starting map, not an endorsement or a policy position.</p>
+<main>
+
+<section>
+  <div class="wide-container">
+    <div class="callout amber">
+      <strong>Check before you trust.</strong> Product features, pricing, model access and privacy settings change frequently. Check the provider's current documentation and your institutional guidance before using any platform with student work, unpublished research, confidential data or personal information. Descriptions below were last reviewed in July 2026.
     </div>
-    <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-8 text-sm text-amber-900">
-      Product features, pricing, model access and privacy settings change frequently. Check the provider's current documentation and your institutional guidance before using any platform with student work, unpublished research, confidential data or personal information.
-    </div>
-    <div class="bg-white rounded-xl shadow-lg p-8">
-      <div id="generative-ai-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <noscript><p class="col-span-full text-center text-slate-600">Enable JavaScript to view the AI platform cards.</p></noscript>
+
+    <div class="card-grid">
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Claude</h3><span class="pill">Freemium</span></div>
+        <p class="provider">Anthropic</p>
+        <p><strong>Strengths:</strong> Long-context conversations, document analysis, careful drafting.</p>
+        <p><strong>Best for:</strong> Research synthesis, academic writing support, complex reasoning tasks.</p>
+        <p><strong>Features:</strong> Document uploads, long-context work and project features depending on plan.</p>
+        <div class="tool-foot"><a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>ChatGPT</h3><span class="pill">Freemium</span></div>
+        <p class="provider">OpenAI</p>
+        <p><strong>Strengths:</strong> General-purpose chat, coding help, file and image workflows.</p>
+        <p><strong>Best for:</strong> Brainstorming, problem-solving, drafting and code support.</p>
+        <p><strong>Features:</strong> Web/search, file, image and custom workflow features depending on plan.</p>
+        <div class="tool-foot"><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Gemini</h3><span class="pill">Freemium</span></div>
+        <p class="provider">Google</p>
+        <p><strong>Strengths:</strong> Google ecosystem integration, multimodal input, source-grounded workflows.</p>
+        <p><strong>Best for:</strong> Google Workspace workflows, research support and teaching materials.</p>
+        <p><strong>Features:</strong> Search, Workspace and NotebookLM-related features depending on account and licence.</p>
+        <div class="tool-foot"><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Copilot</h3><span class="pill">Freemium</span></div>
+        <p class="provider">Microsoft</p>
+        <p><strong>Strengths:</strong> Microsoft 365 integration and work/school account protections.</p>
+        <p><strong>Best for:</strong> Institutions using Microsoft 365, Teams, SharePoint and Office workflows.</p>
+        <p><strong>Features:</strong> Microsoft 365 app integration and enterprise data protection depending on licence.</p>
+        <div class="tool-foot"><a href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Perplexity</h3><span class="pill">Freemium</span></div>
+        <p class="provider">Perplexity AI</p>
+        <p><strong>Strengths:</strong> Web search with visible source links.</p>
+        <p><strong>Best for:</strong> Initial orientation, recent information and source discovery.</p>
+        <p><strong>Features:</strong> Search-grounded answers; still verify sources independently.</p>
+        <div class="tool-foot"><a href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Mistral</h3><span class="pill">Freemium</span></div>
+        <p class="provider">Mistral AI</p>
+        <p><strong>Strengths:</strong> European AI provider, multilingual models and open-weight options.</p>
+        <p><strong>Best for:</strong> European research, multilingual projects and model experimentation.</p>
+        <p><strong>Features:</strong> Chat and developer tools; check current model and privacy options.</p>
+        <div class="tool-foot"><a href="https://mistral.ai" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>DeepSeek</h3><span class="pill">Freemium</span></div>
+        <p class="provider">DeepSeek</p>
+        <p><strong>Strengths:</strong> Reasoning and coding support.</p>
+        <p><strong>Best for:</strong> Technical tasks, mathematical problems and programming support.</p>
+        <p><strong>Features:</strong> Reasoning and coding models; check current availability and data handling.</p>
+        <div class="tool-foot"><a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Qwen</h3><span class="pill pill-green">Free</span></div>
+        <p class="provider">Alibaba</p>
+        <p><strong>Strengths:</strong> Multilingual capabilities and open-weight model ecosystem.</p>
+        <p><strong>Best for:</strong> Cross-cultural research, multilingual projects and model comparison.</p>
+        <p><strong>Features:</strong> Chat and open model options; check current access and privacy terms.</p>
+        <div class="tool-foot"><a href="https://chat.qwen.ai" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Meta AI</h3><span class="pill pill-green">Free</span></div>
+        <p class="provider">Meta</p>
+        <p><strong>Strengths:</strong> Image generation, creative tasks, social integration.</p>
+        <p><strong>Best for:</strong> Creative projects, visual content, social research.</p>
+        <p><strong>Features:</strong> Image generation, creative writing, social platform integration.</p>
+        <div class="tool-foot"><a href="https://www.meta.ai" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Kimi</h3><span class="pill pill-green">Free</span></div>
+        <p class="provider">Moonshot AI</p>
+        <p><strong>Strengths:</strong> Long-document analysis and large-context workflows.</p>
+        <p><strong>Best for:</strong> Exploring long PDFs, book chapters or extensive notes.</p>
+        <p><strong>Features:</strong> Large-context document work; verify current limits and privacy settings.</p>
+        <div class="tool-foot"><a href="https://kimi.ai" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Ernie</h3><span class="pill">Freemium</span></div>
+        <p class="provider">Baidu</p>
+        <p><strong>Strengths:</strong> Chinese-language and multimodal capabilities.</p>
+        <p><strong>Best for:</strong> East Asian studies, cross-lingual research and multimodal analysis.</p>
+        <p><strong>Features:</strong> Chinese-language and multimodal tools; check current access.</p>
+        <div class="tool-foot"><a href="https://ernie.baidu.com/" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
+      </div>
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:start"><h3>Okara AI</h3><span class="pill">Freemium</span></div>
+        <p class="provider">Okara</p>
+        <p><strong>Strengths:</strong> Structured research workflows and synthesis support.</p>
+        <p><strong>Best for:</strong> Research evaluation and literature synthesis where the provider terms fit the data.</p>
+        <p><strong>Features:</strong> Research workflow features; check current documentation and data handling.</p>
+        <div class="tool-foot"><a href="https://okara.ai/" target="_blank" rel="noopener noreferrer" class="card-link">Visit</a></div>
       </div>
     </div>
-    <section class="mt-12 bg-white rounded-xl shadow-lg p-8 border border-slate-100">
-      <h2 class="text-2xl font-bold text-slate-800 mb-3">Related AI Literacy Sites</h2>
-      <p class="text-slate-600 mb-6 max-w-4xl">Move between the staff, research, student and beginner-facing guides. Product features, pricing, model access and privacy settings change frequently, so check current provider documentation before relying on a platform for teaching, research or sensitive work.</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="ai-for-research/" class="block p-5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 transition-colors">
-          <h3 class="font-bold text-sky-800">Research Guide</h3>
-          <p class="text-sm text-slate-700 mt-2">Secure, verification-first AI use across the research workflow.</p>
-        </a>
-        <a href="https://tony-myers.github.io/AI-for-students/" class="block p-5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 transition-colors">
-          <h3 class="font-bold text-emerald-800">Student AI Literacy</h3>
-          <p class="text-sm text-slate-700 mt-2">Student-facing guidance on evidence, verification and judgement.</p>
-        </a>
-        <a href="https://tony-myers.github.io/AI-for-students/ai-beginners-experience/" class="block p-5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-colors">
-          <h3 class="font-bold text-amber-800">AI for Beginners and Experts by Experience</h3>
-          <p class="text-sm text-slate-700 mt-2">Plain-language support for people unfamiliar with AI.</p>
-        </a>
-      </div>
-    </section>
-    <div class="text-center mt-8">
-      <a href="index.html" class="px-4 py-2 bg-slate-200 rounded hover:bg-slate-300">← Back to Home</a>
+
+    <p style="margin-top:32px">For secure tiers, enterprise options and local/self-hosted alternatives, see the <a href="ai-for-research/index.html#secure">security section of the research guide</a>. For task-specific academic tools, see the <a href="toolkit.html">toolkit</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wide-container">
+    <p class="section-label">Companion guides</p>
+    <h2>Related AI literacy sites</h2>
+    <div class="related-grid">
+      <a href="ai-for-research/index.html">
+        <h3>Research Guide</h3>
+        <p>Secure, verification-first AI use across the research workflow.</p>
+      </a>
+      <a href="https://tony-myers.github.io/AI-for-students/">
+        <h3>Student AI Literacy</h3>
+        <p>Student-facing guidance on evidence, verification and judgement.</p>
+      </a>
+      <a href="https://tony-myers.github.io/AI-for-students/ai-beginners-experience/">
+        <h3>AI for Beginners and Experts by Experience</h3>
+        <p>Plain-language support for people unfamiliar with AI.</p>
+      </a>
     </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="bg-slate-800 text-white py-6 text-center text-sm">
-  Tony Myers © 2026
+<footer class="site-footer">
+  <div class="wide-container">
+    Tony Myers © 2026 · Birmingham Newman University · <a href="index.html">Back to home</a>
+  </div>
 </footer>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileMenuButton && mobileMenu) {
-    mobileMenuButton.addEventListener('click', function() {
-      mobileMenu.classList.toggle('hidden');
-    });
-  }
-
-  const generativeAiPlatforms = [
-    { name: "Claude", provider: "Anthropic", strengths: "Long-context conversations, document analysis, careful drafting", bestFor: "Research synthesis, academic writing support, complex reasoning tasks", pricing: "Freemium", link: "https://claude.ai", features: "Document uploads, long-context work and project features depending on plan" },
-    { name: "ChatGPT", provider: "OpenAI", strengths: "General-purpose chat, coding help, file and image workflows", bestFor: "Brainstorming, problem-solving, drafting and code support", pricing: "Freemium", link: "https://chatgpt.com", features: "Web/search, file, image and custom workflow features depending on plan" },
-    { name: "Gemini", provider: "Google", strengths: "Google ecosystem integration, multimodal input, source-grounded workflows", bestFor: "Google Workspace workflows, research support and teaching materials", pricing: "Freemium", link: "https://gemini.google.com", features: "Search, Workspace and NotebookLM-related features depending on account and licence" },
-    { name: "Copilot", provider: "Microsoft", strengths: "Microsoft 365 integration and work/school account protections", bestFor: "Institutions using Microsoft 365, Teams, SharePoint and Office workflows", pricing: "Freemium", link: "https://copilot.microsoft.com", features: "Microsoft 365 app integration and enterprise data protection depending on licence" },
-    { name: "Perplexity", provider: "Perplexity AI", strengths: "Web search with visible source links", bestFor: "Initial orientation, recent information and source discovery", pricing: "Freemium", link: "https://www.perplexity.ai", features: "Search-grounded answers; still verify sources independently" },
-    { name: "Mistral", provider: "Mistral AI", strengths: "European AI provider, multilingual models and open-weight options", bestFor: "European research, multilingual projects and model experimentation", pricing: "Freemium", link: "https://mistral.ai", features: "Chat and developer tools; check current model and privacy options" },
-    { name: "DeepSeek", provider: "DeepSeek", strengths: "Reasoning and coding support", bestFor: "Technical tasks, mathematical problems and programming support", pricing: "Freemium", link: "https://www.deepseek.com", features: "Reasoning and coding models; check current availability and data handling" },
-    { name: "Qwen", provider: "Alibaba", strengths: "Multilingual capabilities and open-weight model ecosystem", bestFor: "Cross-cultural research, multilingual projects and model comparison", pricing: "Free", link: "https://chat.qwen.ai", features: "Chat and open model options; check current access and privacy terms" },
-    { name: "Meta AI", provider: "Meta", strengths: "Image generation, creative tasks, social integration", bestFor: "Creative projects, visual content, social research", pricing: "Free", link: "https://www.meta.ai", features: "Image generation, creative writing, social platform integration" },
-    { name: "Kimi", provider: "Moonshot AI", strengths: "Long-document analysis and large-context workflows", bestFor: "Exploring long PDFs, book chapters or extensive notes", pricing: "Free", link: "https://kimi.ai", features: "Large-context document work; verify current limits and privacy settings" },
-    { name: "Ernie", provider: "Baidu", strengths: "Chinese-language and multimodal capabilities", bestFor: "East Asian studies, cross-lingual research and multimodal analysis", pricing: "Freemium", link: "https://ernie.baidu.com/", features: "Chinese-language and multimodal tools; check current access" },
-    { name: "Okara AI", provider: "Okara", strengths: "Structured research workflows and synthesis support", bestFor: "Research evaluation and literature synthesis where the provider terms fit the data", pricing: "Freemium", link: "https://okara.ai/", features: "Research workflow features; check current documentation and data handling" }
-  ];
-
-  function renderAIPlatforms() {
-    const grid = document.getElementById('generative-ai-grid');
-    if (!grid) return;
-    grid.innerHTML = '';
-    generativeAiPlatforms.forEach((platform) => {
-      const card = document.createElement('div');
-      card.className = 'tool-card bg-white rounded-lg shadow-md p-6 flex flex-col border-l-4 border-sky-500';
-      card.innerHTML = `
-        <div class="flex justify-between items-start mb-3">
-          <h3 class="text-xl font-bold text-sky-700">${platform.name}</h3>
-          <span class="text-sm font-medium px-3 py-1 rounded-full ${platform.pricing === 'Free' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}">${platform.pricing}</span>
-        </div>
-        <p class="text-sm font-semibold text-slate-600 mb-2">${platform.provider}</p>
-        <div class="flex-grow space-y-3">
-          <div><p class="text-sm font-medium text-slate-700 mb-1">Key Strengths:</p><p class="text-sm text-slate-600">${platform.strengths}</p></div>
-          <div><p class="text-sm font-medium text-slate-700 mb-1">Best for:</p><p class="text-sm text-slate-600">${platform.bestFor}</p></div>
-          <div><p class="text-sm font-medium text-slate-700 mb-1">Key Features:</p><p class="text-sm text-slate-600">${platform.features}</p></div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-200">
-          <a href="${platform.link}" target="_blank" rel="noopener noreferrer" class="platform-link inline-flex items-center text-sm font-semibold">Visit ${platform.name} →</a>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-  }
-  renderAIPlatforms();
-});
-</script>
 
 </body>
 </html>

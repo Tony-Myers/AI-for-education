@@ -1,244 +1,208 @@
 <!DOCTYPE html>
-<html lang="en-GB" class="scroll-smooth">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The AI-Powered Academic: Research</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <style>
-    body { font-family:'Inter',sans-serif; background:#f8fafc; color:#1e293b }
-    .nav-link { transition:color .3s,border-color .3s,background-color .3s; border-bottom:2px solid transparent; cursor:pointer; border-radius: 4px; }
-    .nav-link.active,.nav-link:hover { color:#0369a1; border-bottom-color:#0369a1; background-color: rgba(3, 105, 161, 0.1); }
-    .nav-link:focus, button:focus, a:focus, iframe:focus { outline: 3px solid #0369a1; outline-offset: 2px; border-radius: 4px; }
-    .practical-tools { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-left: 4px solid #0369a1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI across the research lifecycle: literature discovery, analysis, grant proposals, writing and dissemination — with the route into the full verification-first research guide.">
+<title>The AI-Powered Academic — Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body>
 
-<header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
-  <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-    <a href="index.html" class="text-xl font-bold text-sky-700 cursor-pointer" tabindex="0">The AI-Powered Academic</a>
-    <div class="hidden md:flex space-x-4">
-      <a href="index.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Home</a>
-      <a href="integration.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Integration</a>
-      <a href="ai-literacy.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Literacy</a>
-      <a href="prompting.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Prompting</a>
-      <a href="research.html" class="nav-link text-slate-600 px-3 py-2 rounded-md active">Research</a>
-      <a href="teaching.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Teaching</a>
-      <a href="ai-platforms.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">AI Platforms</a>
-      <a href="writing-register-profile-methods.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Writing Tool</a>
-      <a href="toolkit.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Toolkit</a>
-      <a href="ethics.html" class="nav-link text-slate-600 px-3 py-2 rounded-md">Ethics</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">The AI-Powered Academic</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="integration.html">Getting started</a>
+      <a href="ai-literacy.html">AI literacy</a>
+      <a href="prompting.html">Prompting</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="research.html" class="active">Research</a>
+      <a href="ai-platforms.html">Platforms</a>
+      <a href="toolkit.html">Toolkit</a>
+      <a href="ethics.html">Ethics</a>
+      <a href="writing-register-profile-methods.html">Writing tool</a>
     </div>
-    <button id="mobile-menu-button" class="md:hidden p-2 text-slate-500 hover:text-sky-700">
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-  </nav>
-  <div id="mobile-menu" class="hidden md:hidden px-3 pb-3 space-y-1">
-    <a href="index.html" class="nav-link block px-3 py-2 w-full text-left">Home</a>
-    <a href="integration.html" class="nav-link block px-3 py-2 w-full text-left">AI Integration</a>
-    <a href="ai-literacy.html" class="nav-link block px-3 py-2 w-full text-left">AI Literacy</a>
-    <a href="prompting.html" class="nav-link block px-3 py-2 w-full text-left">Prompting</a>
-    <a href="research.html" class="nav-link block px-3 py-2 w-full text-left">Research</a>
-    <a href="teaching.html" class="nav-link block px-3 py-2 w-full text-left">Teaching</a>
-    <a href="ai-platforms.html" class="nav-link block px-3 py-2 w-full text-left">AI Platforms</a>
-    <a href="writing-register-profile-methods.html" class="nav-link block px-3 py-2 w-full text-left">Writing Tool</a>
-    <a href="toolkit.html" class="nav-link block px-3 py-2 w-full text-left">Toolkit</a>
-    <a href="ethics.html" class="nav-link block px-3 py-2 w-full text-left">Ethics</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wide-container">
+    <p class="section-label">Overview and gateway</p>
+    <h1>AI for Your Research</h1>
+    <p class="lead" style="margin-top:16px">AI can support parts of the research lifecycle, but it should not be treated as evidence, authority or a replacement for scholarly judgement.</p>
   </div>
 </header>
 
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="bg-black text-white rounded-xl p-12 text-center space-y-4 mb-8">
-    <h2 class="text-3xl font-bold">AI for Your Research</h2>
-    <p class="max-w-3xl mx-auto">AI can support parts of the research lifecycle, but it should not be treated as evidence, authority or a replacement for scholarly judgement. Click on a stage to explore techniques and tools.</p>
-  </div>
-  
-  <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
-      <h3 class="text-2xl font-bold text-slate-800 mb-4">AI in Research: An Introduction</h3>
-        <div class="bg-sky-50 border border-sky-200 p-4 rounded-lg text-center mb-6">
-            <a href="https://youtu.be/bJFsGBrZkLE?si=qst0a-WknmnxucWE" class="font-semibold text-sky-700 hover:underline" target="_blank" rel="noopener noreferrer">▶️ Watch: Tony Myers on AI in research</a>
-        </div>
-      <div class="space-y-4 text-slate-700 leading-relaxed mt-6">
-          <p>Artificial intelligence can support academic research when its role is tightly defined. It can help organise material, generate search terms, critique drafts, draft code, and reformat outputs for different audiences. It should not be used as a citation source or as the final authority on evidence.</p>
-          <p>From literature mapping and grant preparation through to analysis support and dissemination, AI is most useful when paired with clear prompts, secure platform choices and independent verification. Research databases, primary sources, reproducible code and expert judgement still carry the evidential weight.</p>
-          <p>The resources below provide practical applications and tools for each stage of the research process. For a fuller treatment of secure platforms, RAG, prompt design and the VALID-AI checklist, use the dedicated research guide.</p>
+<main>
+
+<section>
+  <div class="container">
+    <h2>AI in research: an introduction</h2>
+    <p style="margin-bottom:16px"><a href="https://youtu.be/bJFsGBrZkLE?si=qst0a-WknmnxucWE" target="_blank" rel="noopener noreferrer">▶️ Watch: Tony Myers on AI in research</a></p>
+    <p>Artificial intelligence can support academic research when its role is tightly defined. It can help organise material, generate search terms, critique drafts, draft code, and reformat outputs for different audiences. It should not be used as a citation source or as the final authority on evidence.</p>
+    <p>From literature mapping and grant preparation through to analysis support and dissemination, AI is most useful when paired with clear prompts, secure platform choices and independent verification. Research databases, primary sources, reproducible code and expert judgement still carry the evidential weight.</p>
+
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <h3>Full research guide</h3>
+      <p>The research subsite expands this page with secure/private platform choices, a seven-part research prompt, the VALID-AI checklist, source-grounded NotebookLM/RAG guidance, and verification protocols.</p>
+      <a href="ai-for-research/index.html" class="card-link">Open the Research Guide</a>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <h3>AI is a collaborator, not evidence</h3>
+        <p>Use AI for generation, critique, organisation and transformation. Use scholarly sources, data and expert judgement for evidence.</p>
       </div>
-  </div>
-
-  <div class="bg-sky-50 border border-sky-200 rounded-xl p-6 mb-8">
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div>
-        <h3 class="text-2xl font-bold text-sky-800 mb-2">Full Research Guide</h3>
-        <p class="text-slate-700">The research subsite expands this page with secure/private platform choices, a seven-part research prompt, the VALID-AI checklist, source-grounded NotebookLM/RAG guidance, and verification protocols.</p>
+      <div class="principle">
+        <h3>Verification is structural</h3>
+        <p>Build checks into prompts and workflows instead of treating verification as a final tidy-up.</p>
       </div>
-      <a href="ai-for-research/" class="inline-flex justify-center px-5 py-3 bg-sky-700 text-white rounded-lg hover:bg-sky-800 font-semibold">Open the Research Guide →</a>
+      <div class="principle">
+        <h3>Source-grounded is not magic</h3>
+        <p>NotebookLM and RAG can help interrogate a curated source set, but citations and interpretations still need checking.</p>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-    <div class="bg-white rounded-lg shadow p-5 border-l-4 border-sky-600">
-      <h3 class="font-bold text-slate-800 mb-2">AI is a collaborator, not evidence</h3>
-      <p class="text-sm text-slate-600">Use AI for generation, critique, organisation and transformation. Use scholarly sources, data and expert judgement for evidence.</p>
-    </div>
-    <div class="bg-white rounded-lg shadow p-5 border-l-4 border-emerald-600">
-      <h3 class="font-bold text-slate-800 mb-2">Verification is structural</h3>
-      <p class="text-sm text-slate-600">Build checks into prompts and workflows instead of treating verification as a final tidy-up.</p>
-    </div>
-    <div class="bg-white rounded-lg shadow p-5 border-l-4 border-amber-600">
-      <h3 class="font-bold text-slate-800 mb-2">Source-grounded is not magic</h3>
-      <p class="text-sm text-slate-600">NotebookLM and RAG can help interrogate a curated source set, but citations and interpretations still need checking.</p>
-    </div>
-  </div>
+<section>
+  <div class="wide-container">
+    <p class="section-label">The research lifecycle</p>
+    <h2>AI techniques by research stage</h2>
+    <p style="max-width:720px;color:var(--ink-light)">Open a stage to explore techniques, prompt examples and tools for that part of the research process.</p>
 
-  <div class="bg-white rounded-xl shadow-lg p-8">
-    <div id="research-workflow" class="flex flex-col md:flex-row items-center justify-around space-y-4 md:space-y-0 md:space-x-4 text-center mb-8"></div>
-    <div id="research-workflow-content" class="p-6 bg-slate-50 rounded-lg min-h-[150px]">
-      <p class="text-center text-slate-600">Click on a research stage above to explore AI tools and techniques for that area.</p>
-    </div>
-  </div>
-  <section class="mt-12 bg-white rounded-xl shadow-lg p-8 border border-slate-100">
-    <h2 class="text-2xl font-bold text-slate-800 mb-3">Related AI Literacy Sites</h2>
-    <p class="text-slate-600 mb-6 max-w-4xl">Move between the staff, research, student and beginner-facing guides. Product features, pricing, model access and privacy settings change frequently, so check current provider documentation before relying on a platform for teaching, research or sensitive work.</p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <a href="ai-for-research/" class="block p-5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 transition-colors">
-        <h3 class="font-bold text-sky-800">Research Guide</h3>
-        <p class="text-sm text-slate-700 mt-2">Secure, verification-first AI use across the research workflow.</p>
-      </a>
-      <a href="https://tony-myers.github.io/AI-for-students/" class="block p-5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 transition-colors">
-        <h3 class="font-bold text-emerald-800">Student AI Literacy</h3>
-        <p class="text-sm text-slate-700 mt-2">Student-facing guidance on evidence, verification and judgement.</p>
-      </a>
-      <a href="https://tony-myers.github.io/AI-for-students/ai-beginners-experience/" class="block p-5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-colors">
-        <h3 class="font-bold text-amber-800">AI for Beginners and Experts by Experience</h3>
-        <p class="text-sm text-slate-700 mt-2">Plain-language support for people unfamiliar with AI.</p>
-      </a>
-    </div>
-  </section>
+    <details class="acc" open>
+      <summary>🔎 Literature discovery &amp; synthesis</summary>
+      <div class="acc-body">
+        <p>Use AI to move beyond keyword searches into a conceptual exploration of knowledge. Tools can map citation networks to find seminal works or synthesise findings from hundreds of papers.</p>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Synthesise key themes and arguments from a large collection of research papers.</li>
+          <li>Build visual citation maps to discover seminal and derivative works.</li>
+          <li>Automate the extraction of data for systematic literature reviews into structured tables.</li>
+          <li>Generate summaries of articles to quickly assess their relevance.</li>
+        </ul>
+        <h4>Prompt examples</h4>
+        <div class="prompt-example">"Analyse the attached 50 papers on 'urban heat islands' and identify the top 5 recurring research themes, providing key quotes for each."</div>
+        <div class="prompt-example">"I am writing a literature review on the impact of social media on adolescent mental health. Suggest five seminal papers I should include and explain their importance."</div>
+        <h4>Tools</h4>
+        <p><a href="https://researchrabbitapp.com" target="_blank" rel="noopener noreferrer">Research Rabbit</a> · <a href="https://elicit.com" target="_blank" rel="noopener noreferrer">Elicit</a> · <a href="https://connectedpapers.com" target="_blank" rel="noopener noreferrer">Connected Papers</a> · <a href="https://www.semanticscholar.org" target="_blank" rel="noopener noreferrer">Semantic Scholar</a></p>
+      </div>
+    </details>
 
-  <div class="text-center mt-8">
-    <a href="index.html" class="px-4 py-2 bg-slate-200 rounded hover:bg-slate-300">← Back to Home</a>
+    <details class="acc">
+      <summary>📊 Qualitative &amp; quantitative analysis</summary>
+      <div class="acc-body">
+        <p>Augment data analysis by using AI to perform preliminary coding on qualitative data (transcripts, field notes) or to help write and debug code for quantitative statistical analysis.</p>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Generate Python or R code for complex statistical tests and data visualisations.</li>
+          <li>Perform preliminary thematic coding of interview transcripts to identify initial patterns.</li>
+          <li>Clean and pre-process datasets by identifying anomalies or missing values.</li>
+          <li>Interact with spreadsheets using natural language to perform quick calculations and create charts.</li>
+        </ul>
+        <h4>Prompt examples</h4>
+        <div class="prompt-example">"Write an R script to perform a two-way ANOVA on the attached dataset, including checks for assumptions and appropriate visualisations."</div>
+        <div class="prompt-example">"Analyse these interview transcripts about remote work and suggest five potential thematic codes based on recurring concepts, providing examples for each."</div>
+        <h4>Tools</h4>
+        <p><a href="https://atlasti.com" target="_blank" rel="noopener noreferrer">ATLAS.ti</a> · <a href="https://lumivero.com/products/nvivo/" target="_blank" rel="noopener noreferrer">NVivo (Lumivero)</a> · <a href="https://julius.ai" target="_blank" rel="noopener noreferrer">Julius AI</a> · <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude</a></p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>✍️ Grant proposals &amp; funding</summary>
+      <div class="acc-body">
+        <p>Leverage AI to streamline the grant writing process. Use it to identify suitable funding bodies, structure proposals, and articulate the impact of your research.</p>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Summarise the key requirements and priorities from a funding call document.</li>
+          <li>Draft specific sections of a grant proposal, such as the background, literature review, or impact statement.</li>
+          <li>Reframe your research summary to align with the strategic objectives of different funders.</li>
+          <li>Get feedback on the clarity and persuasiveness of your proposal narrative.</li>
+        </ul>
+        <h4>Prompt examples</h4>
+        <div class="prompt-example">"Analyse the attached UKRI funding call and my project summary. Identify areas of strong alignment and suggest how to frame my proposal's objectives accordingly."</div>
+        <div class="prompt-example">"Act as a grant panel reviewer. Read my attached 'Case for Support' and provide critical feedback on its strengths and weaknesses."</div>
+        <h4>Tools</h4>
+        <p><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT</a> · <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude</a> · <a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer">NotebookLM</a> · <a href="https://elicit.com" target="_blank" rel="noopener noreferrer">Elicit</a></p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>📝 Writing &amp; productivity</summary>
+      <div class="acc-body">
+        <p>Ethically use AI as a writing assistant for brainstorming, outlining, and proofreading. Specialised tools can also help check your argument structure and suggest citations.</p>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Improve the clarity, flow, and conciseness of manuscript drafts.</li>
+          <li>Receive feedback on the logical structure and coherence of an argument.</li>
+          <li>Summarise your article for different purposes (e.g., abstract, lay summary, blog post).</li>
+          <li>Format citations and bibliographies according to specific style guides.</li>
+        </ul>
+        <h4>Prompt examples</h4>
+        <div class="prompt-example">"Act as a peer reviewer for a leading journal in quantitative methods. Read the attached methods section and critique its clarity, rigour, and replicability."</div>
+        <div class="prompt-example">"Summarise my 5,000-word article into a 250-word abstract suitable for a journal submission."</div>
+        <h4>Tools</h4>
+        <p><a href="https://www.thesify.ai" target="_blank" rel="noopener noreferrer">Thesify</a> · <a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer">NotebookLM</a> · <a href="https://www.grammarly.com" target="_blank" rel="noopener noreferrer">Grammarly</a> · <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT</a></p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>📢 Dissemination &amp; engagement</summary>
+      <div class="acc-body">
+        <p>Amplify the reach of your research by using AI to translate complex findings into accessible formats for diverse audiences.</p>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Create a slide deck outline for an academic conference presentation.</li>
+          <li>Write plain-language summaries of your research for policy briefs or press releases.</li>
+          <li>Generate social media posts (e.g., for X, LinkedIn) to share key findings with a wider audience.</li>
+          <li>Create scripts for short educational videos or podcasts explaining your work.</li>
+        </ul>
+        <h4>Prompt examples</h4>
+        <div class="prompt-example">"Create a 12-slide presentation outline for a 20-minute conference talk based on my attached paper, including speaker notes for each slide."</div>
+        <div class="prompt-example">"Rewrite the following technical paragraph about my findings into a clear, jargon-free summary suitable for a press release."</div>
+        <h4>Tools</h4>
+        <p><a href="https://gamma.app" target="_blank" rel="noopener noreferrer">Gamma</a> · <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer">Canva Magic Design</a> · <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT</a></p>
+      </div>
+    </details>
+
+    <p style="margin-top:32px">For secure platform choices, the VALID-AI checklist, verification protocols and disclosure templates, continue to the <a href="ai-for-research/index.html">full research guide</a>.</p>
   </div>
+</section>
+
+<section>
+  <div class="wide-container">
+    <p class="section-label">Companion guides</p>
+    <h2>Related AI literacy sites</h2>
+    <div class="related-grid">
+      <a href="ai-for-research/index.html">
+        <h3>Research Guide</h3>
+        <p>Secure, verification-first AI use across the research workflow.</p>
+      </a>
+      <a href="https://tony-myers.github.io/AI-for-students/">
+        <h3>Student AI Literacy</h3>
+        <p>Student-facing guidance on evidence, verification and judgement.</p>
+      </a>
+      <a href="https://tony-myers.github.io/AI-for-students/ai-beginners-experience/">
+        <h3>AI for Beginners and Experts by Experience</h3>
+        <p>Plain-language support for people unfamiliar with AI.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="bg-slate-800 text-white py-6 text-center text-sm">
-  Tony Myers © 2026
+<footer class="site-footer">
+  <div class="wide-container">
+    Tony Myers © 2026 · Birmingham Newman University · <a href="index.html">Back to home</a>
+  </div>
 </footer>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileMenuButton && mobileMenu) {
-    mobileMenuButton.addEventListener('click', function() {
-      mobileMenu.classList.toggle('hidden');
-    });
-  }
-
-  const researchWorkflowData = {
-    "Literature Discovery": {
-      title: "Literature Discovery & Synthesis",
-      description: "Use AI to move beyond keyword searches into a conceptual exploration of knowledge. Tools can map citation networks to find seminal works or synthesise findings from hundreds of papers.",
-      practicalApplications: ["Synthesise key themes and arguments from a large collection of research papers.", "Build visual citation maps to discover seminal and derivative works.", "Automate the extraction of data for systematic literature reviews into structured tables.", "Generate summaries of articles to quickly assess their relevance."],
-      aiPromptExamples: ["Analyse the attached 50 papers on 'urban heat islands' and identify the top 5 recurring research themes, providing key quotes for each.", "I am writing a literature review on the impact of social media on adolescent mental health. Suggest five seminal papers I should include and explain their importance."],
-      tools: [{name: "Research Rabbit", url: "https://researchrabbitapp.com"}, {name: "Elicit", url: "https://elicit.com"}, {name: "Connected Papers", url: "https://connectedpapers.com"}, {name: "Semantic Scholar", url: "https://www.semanticscholar.org"}]
-    },
-    "Data Analysis": {
-      title: "Qualitative & Quantitative Analysis",
-      description: "Augment data analysis by using AI to perform preliminary coding on qualitative data (transcripts, field notes) or to help write and debug code for quantitative statistical analysis.",
-      practicalApplications: ["Generate Python or R code for complex statistical tests and data visualisations.", "Perform preliminary thematic coding of interview transcripts to identify initial patterns.", "Clean and pre-process datasets by identifying anomalies or missing values.", "Interact with spreadsheets using natural language to perform quick calculations and create charts."],
-      aiPromptExamples: ["Write an R script to perform a two-way ANOVA on the attached dataset, including checks for assumptions and appropriate visualisations.", "Analyse these interview transcripts about remote work and suggest five potential thematic codes based on recurring concepts, providing examples for each."],
-      tools: [{name: "ATLAS.ti", url: "https://atlasti.com"}, {name: "NVivo", url: "https://www.qsrinternational.com/nvivo-qualitative-data-analysis-software"}, {name: "Julius AI", url: "https://julius.ai"}, {name: "Claude", url: "https://claude.ai"}]
-    },
-    "Grant Proposals": {
-      title: "Grant Proposal & Funding",
-      description: "Leverage AI to streamline the grant writing process. Use it to identify suitable funding bodies, structure proposals, and articulate the impact of your research.",
-      practicalApplications: ["Summarise the key requirements and priorities from a funding call document.", "Draft specific sections of a grant proposal, such as the background, literature review, or impact statement.", "Reframe your research summary to align with the strategic objectives of different funders.", "Get feedback on the clarity and persuasiveness of your proposal narrative."],
-      aiPromptExamples: ["Analyse the attached UKRI funding call and my project summary. Identify areas of strong alignment and suggest how to frame my proposal's objectives accordingly.", "Act as a grant panel reviewer. Read my attached 'Case for Support' and provide critical feedback on its strengths and weaknesses."],
-      tools: [{name: "ChatGPT", url: "https://chatgpt.com"}, {name: "Claude", url: "https://claude.ai"}, {name: "NotebookLM", url: "https://notebooklm.google.com"}, {name: "Elicit", url: "https://elicit.com"}]
-    },
-    "Writing & Productivity": {
-      title: "Writing & Productivity",
-      description: "Ethically use AI as a writing assistant for brainstorming, outlining, and proofreading. Specialised tools can also help check your argument structure and suggest citations.",
-      practicalApplications: ["Improve the clarity, flow, and conciseness of manuscript drafts.", "Receive feedback on the logical structure and coherence of an argument.", "Summarise your article for different purposes (e.g., abstract, lay summary, blog post).", "Format citations and bibliographies according to specific style guides."],
-      aiPromptExamples: ["Act as a peer reviewer for a leading journal in quantitative methods. Read the attached methods section and critique its clarity, rigour, and replicability.", "Summarise my 5,000-word article into a 250-word abstract suitable for a journal submission."],
-      tools: [{name: "Thesify", url: "https://www.thesify.ai"}, {name: "NotebookLM", url: "https://notebooklm.google.com"}, {name: "Grammarly", url: "https://www.grammarly.com"}, {name: "ChatGPT", url: "https://chatgpt.com"}]
-    },
-    "Dissemination": {
-      title: "Dissemination & Engagement",
-      description: "Amplify the reach of your research by using AI to translate complex findings into accessible formats for diverse audiences.",
-      practicalApplications: ["Create a slide deck outline for an academic conference presentation.", "Write plain-language summaries of your research for policy briefs or press releases.", "Generate social media posts (e.g., for X, LinkedIn) to share key findings with a wider audience.", "Create scripts for short educational videos or podcasts explaining your work."],
-      aiPromptExamples: ["Create a 12-slide presentation outline for a 20-minute conference talk based on my attached paper, including speaker notes for each slide.", "Rewrite the following technical paragraph about my findings into a clear, jargon-free summary suitable for a press release."],
-      tools: [{name: "Gamma", url: "https://gamma.app"}, {name: "Canva Magic Design", url: "https://www.canva.com"}, {name: "ChatGPT", url: "https://chatgpt.com"}]
-    }
-  };
-
-  function setupResearchWorkflow() {
-    const container = document.getElementById('research-workflow');
-    const contentEl = document.getElementById('research-workflow-content');
-    if (!container || !contentEl) return;
-    container.innerHTML = '';
-    const keys = Object.keys(researchWorkflowData);
-    const icons = ['🔎', '📊', '✍️', '📝', '📢']; 
-
-    keys.forEach((key, index) => {
-      const value = researchWorkflowData[key];
-      const isLast = index === keys.length - 1;
-      container.innerHTML += `
-        <div class="flex items-center">
-            <button onclick="showResearchStage('${key}')" class="workflow-btn flex flex-col items-center space-y-2 p-4 rounded-lg hover:bg-sky-50 cursor-pointer w-40">
-              <div class="w-20 h-20 bg-sky-100 rounded-full flex items-center justify-center text-4xl">
-                ${icons[index] || '🔬'}
-              </div>
-              <h4 class="font-semibold text-slate-700 text-center text-sm mt-2">${value.title}</h4>
-            </button>
-            ${!isLast ? '<div class="text-sky-400 font-bold text-2xl hidden md:block mx-2">→</div>' : ''}
-        </div>
-      `;
-    });
-  }
-
-  window.showResearchStage = function(key) {
-    const item = researchWorkflowData[key];
-    const contentEl = document.getElementById('research-workflow-content');
-    let contentHTML = `
-      <div class="space-y-4">
-        <h4 class="text-xl font-bold text-sky-700">${item.title}</h4>
-        <p class="text-slate-600">${item.description}</p>
-    `;
-    if (item.practicalApplications) {
-      contentHTML += `
-        <div class="practical-tools p-4 rounded-lg">
-          <h5 class="font-bold text-slate-800 mb-3">Practical Applications:</h5>
-          <ul class="text-sm text-slate-700 space-y-1 mb-4 pl-4" style="list-style-type: disc;">
-            ${item.practicalApplications.map(app => `<li>${app}</li>`).join('')}
-          </ul>
-          <h5 class="font-bold text-slate-800 mb-3">AI Prompt Examples:</h5>
-          <div class="space-y-2 mb-4">
-            ${item.aiPromptExamples.map(example => `<div class="bg-white p-3 rounded border border-slate-200 text-sm text-slate-700"><strong>Example:</strong> "${example}"</div>`).join('')}
-          </div>
-        </div>
-      `;
-    }
-    contentHTML += `
-        <div class="flex flex-wrap gap-2 items-center">
-          <span class="font-semibold">Recommended Tools:</span>
-          ${item.tools.map(tool => `<a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="bg-sky-100 text-sky-800 text-xs font-medium px-2.5 py-0.5 rounded-full hover:bg-sky-200 transition-colors">${tool.name} ↗</a>`).join('')}
-        </div>
-      </div>
-    `;
-    contentEl.innerHTML = contentHTML;
-  };
-
-  setupResearchWorkflow();
-  if (Object.keys(researchWorkflowData).length > 0) {
-      window.showResearchStage(Object.keys(researchWorkflowData)[0]);
-  }
-});
-</script>
 
 </body>
 </html>
