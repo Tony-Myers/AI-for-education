@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A practical guide to using generative AI across the research workflow, with secure platform choices, local AI options, verification protocols, and authorship guidance. By Tony Myers, Birmingham Newman University.">
+<meta name="description" content="A practical guide to using generative AI across the research workflow, with secure platform choices, local AI options, verification and reasoning-audit protocols, AI watermarking and provenance, and authorship guidance. By Tony Myers, Birmingham Newman University.">
 <title>AI for Research — Tony Myers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -237,6 +237,8 @@ p+p{margin-top:16px}
 .align-table th:last-child{border-radius:0 var(--radius) 0 0}
 .align-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
 .align-table .col-stage{font-weight:600;width:150px}
+.align-table.cols-even .col-stage{width:26%}
+.align-table.cols-even td:nth-child(2){width:40%}
 .align-table .col-role{color:var(--accent)}
 .align-table .col-avoid{color:var(--red)}
 .align-table caption{caption-side:bottom;font-size:13px;color:var(--ink-light);padding-top:10px;text-align:left;font-style:italic}
@@ -272,6 +274,12 @@ p+p{margin-top:16px}
   .classify-row{grid-template-columns:1fr;gap:4px}
   .spectrum-table{font-size:14px}
   .spectrum-table td,.spectrum-table th{padding:10px 8px}
+  /* Stack the three-column reference tables into readable blocks on narrow screens */
+  .align-table.cols-even thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .align-table.cols-even tr{display:block;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;padding:4px 0}
+  .align-table.cols-even td{display:block;width:auto!important;border-bottom:none;padding:8px 14px}
+  .align-table.cols-even td::before{content:attr(data-label);display:block;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-light);margin-bottom:2px}
+  .align-table.cols-even td:first-child::before{color:var(--ink)}
 }
 
 /* ── Print ───────────────────────────────────────────────── */
@@ -299,6 +307,7 @@ p+p{margin-top:16px}
       <a href="#workflow">Workflow</a>
       <a href="#prompting">Prompting</a>
       <a href="#verification">Verification</a>
+      <a href="#provenance">Provenance</a>
       <a href="#secure">Security</a>
       <a href="#platforms">Platforms</a>
       <a href="#ethics">Ethics</a>
@@ -319,7 +328,7 @@ p+p{margin-top:16px}
       <a href="#workflow" class="btn btn-primary">Explore the workflow</a>
       <a href="#platforms" class="btn btn-outline">Choose a platform</a>
     </div>
-    <p class="hero-meta">Updated 16 May 2026 · Companion to <a href="https://tony-myers.github.io/AI-for-education/index.html">The AI-Powered Academic</a></p>
+    <p class="hero-meta">Updated 17 August 2026 · Companion to <a href="https://tony-myers.github.io/AI-for-education/index.html">The AI-Powered Academic</a></p>
   </div>
 </header>
 
@@ -439,8 +448,9 @@ p+p{margin-top:16px}
     <!-- Focused notebooks -->
     <div class="card">
       <h3>Focused notebooks</h3>
-      <p>NotebookLM-style systems are strongest when the source set is curated and narrow — typically 5 to 15 closely related sources addressing a defined question. Avoid dumping an entire field into one mega-notebook and treating the summary as synthesis. The model cannot perform systematic review methodology; it can help you navigate and interrogate a pre-selected corpus.</p>
-      <a href="https://support.google.com/notebooklm/answer/16164461?hl=en" class="card-link">NotebookLM help</a>
+      <p>Source-grounded notebook systems are strongest when the source set is curated and narrow — typically 5 to 15 closely related sources addressing a defined question. Avoid dumping an entire field into one mega-notebook and treating the summary as synthesis. The model cannot perform systematic review methodology; it can help you navigate and interrogate a pre-selected corpus.</p>
+      <p style="margin-top:12px;font-size:14px;color:var(--ink-light)"><strong>Name change:</strong> Google renamed NotebookLM to <strong>Gemini Notebook</strong> in July 2026. The product now also offers a sandboxed cloud environment that can execute code for data analysis. Older material — including published articles and earlier versions of this guide — still uses the previous name.</p>
+      <a href="https://notebook.google.com/" class="card-link">Open Gemini Notebook</a>
     </div>
 
     <!-- Local manuscript review -->
@@ -492,8 +502,10 @@ p+p{margin-top:16px}
       <div class="prompt-step"><div class="prompt-num">4</div><div><strong>Evidence</strong> — <span>supply the data, text, or output to work with.</span></div></div>
       <div class="prompt-step"><div class="prompt-num">5</div><div><strong>Constraints</strong> — <span>forbid unsupported claims, invented citations, speculation.</span></div></div>
       <div class="prompt-step"><div class="prompt-num">6</div><div><strong>Format</strong> — <span>require tables, code blocks, headings, or structured output.</span></div></div>
-      <div class="prompt-step"><div class="prompt-num">7</div><div><strong>Verification</strong> — <span>ask for uncertainty flags, missing evidence, and checks needed.</span></div></div>
+      <div class="prompt-step"><div class="prompt-num">7</div><div><strong>Verification</strong> — <span>ask the model to identify unsupported claims, missing assumptions, counter-evidence, plausible alternative explanations, false precision, and the checks required before the conclusion can be accepted.</span></div></div>
     </div>
+
+    <div class="audience-note" style="margin-top:20px">The verification step has been widened. Asking only "what further checks are needed?" tests the model's knowledge. Asking it to surface counter-evidence, rival explanations, and points of premature closure tests the <em>structure of its reasoning</em> — a distinct failure mode described in the <a href="#reasoning-failures">Verification section</a> below.</div>
 
     <div class="code-block" id="prompt-template"><button class="copy-btn" onclick="copyBlock(this)">Copy</button><span class="code-comment"># Research critique prompt — paste into any capable model</span>
 
@@ -526,7 +538,22 @@ Conservative revision.
 <span class="code-key">Verification:</span>
 Flag overclaiming, causal language without experimental design,
 missing uncertainty, mismatches between evidence and conclusion,
-and any claim that needs independent database or code verification.</div>
+and any claim that needs independent database or code verification.
+
+Then interrogate your own reasoning. For each substantive
+conclusion, state:
+- Counter-evidence: what in the supplied material argues
+  against this conclusion?
+- Alternative explanations: what rival account fits the same
+  evidence, and why is it weaker?
+- Premature closure: at what point did you commit to this
+  conclusion, and what had you not yet examined?
+- False precision: which figures, ranges, or qualifiers are
+  more exact than the evidence supports?
+- Unsupported attribution: which claims are attributed to a
+  source, author, or dataset that does not actually state them?
+- Evidence base: does this conclusion follow from the full body
+  of evidence, or from one convenient clue?</div>
 
     <!-- Worked example -->
     <div class="example-box">
@@ -574,6 +601,80 @@ and any claim that needs independent database or code verification.</div>
     <div class="card" style="margin-bottom:28px">
       <h3>Why hallucination is structural, not accidental</h3>
       <p>If a generative large language model cannot perfectly classify a fact, it is mathematically prone to hallucinate it. Hallucinations are not broken code — they are a natural consequence of the model doing exactly what it was trained to do: make the best statistical guess possible based on its training distribution (Kalai et al., 2025). This means hallucination cannot be fully eliminated through prompt engineering alone; it must be managed through verification workflows, source checking, and multi-model comparison.</p>
+    </div>
+
+    <!-- Reasoning-level hallucination -->
+    <div class="card" id="reasoning-failures" style="margin-bottom:28px">
+      <h3>Hallucination is not only a false fact — it can be false reasoning</h3>
+      <p>Checking every citation and every number will not catch the second failure mode. A model can supply accurate facts and still assemble them into an argument that does not hold. Galitsky (2026) treats this as a <em>discourse-structural</em> problem: chains of reasoning can be fluent, well organised and persuasive while being structurally unsupported. As that paper puts it, discourse analysis "does not replace factual verification, but it helps expose reasoning paths that are structurally unsupported even when they are fluent and persuasive."</p>
+      <p style="margin-top:12px">This matters for research because a reviewer, supervisor or reader tends to read confidence as competence. The six checks below are the practical consequence: they should be asked of AI-generated reasoning as routinely as citations are checked.</p>
+
+      <table class="align-table cols-even" style="margin-top:20px">
+        <thead>
+          <tr><th>Reasoning failure</th><th>What it looks like</th><th>What to ask the model</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-stage" data-label="Reasoning failure">Suppressed counter-evidence</td>
+            <td data-label="What it looks like">Material that contradicts the conclusion is omitted, reinterpreted, or demoted to a passing qualification.</td>
+            <td class="col-role" data-label="What to ask the model">"What in the supplied evidence argues against your conclusion? Quote it."</td>
+          </tr>
+          <tr>
+            <td class="col-stage" data-label="Reasoning failure">Missing alternative explanations</td>
+            <td data-label="What it looks like">One hypothesis is developed in detail while rival accounts that fit the same evidence are never stated.</td>
+            <td class="col-role" data-label="What to ask the model">"Give the two strongest competing explanations and say why each is weaker."</td>
+          </tr>
+          <tr>
+            <td class="col-stage" data-label="Reasoning failure">Premature closure</td>
+            <td data-label="What it looks like">The conclusion is fixed early, and the remaining steps defend it rather than test it.</td>
+            <td class="col-role" data-label="What to ask the model">"At which point did you commit to this conclusion, and what had you not yet examined?"</td>
+          </tr>
+          <tr>
+            <td class="col-stage" data-label="Reasoning failure">False precision</td>
+            <td data-label="What it looks like">Figures, ranges, effect sizes or confidence language are more exact than the evidence can bear.</td>
+            <td class="col-role" data-label="What to ask the model">"Which numbers or qualifiers are more precise than the source supports?"</td>
+          </tr>
+          <tr>
+            <td class="col-stage" data-label="Reasoning failure">Unsupported attribution</td>
+            <td data-label="What it looks like">A claim is ascribed to an author, source or dataset that does not actually make it — often a real source misused rather than a fabricated one.</td>
+            <td class="col-role" data-label="What to ask the model">"For each attributed claim, quote the sentence in the source that supports it."</td>
+          </tr>
+          <tr>
+            <td class="col-stage" data-label="Reasoning failure">One convenient clue</td>
+            <td data-label="What it looks like">A weak but salient detail is overweighted, and the conclusion rests on it rather than on the full evidence.</td>
+            <td class="col-role" data-label="What to ask the model">"Does this follow from all the evidence, or from a single clue? Which single item would overturn it?"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:16px;font-size:14px;color:var(--ink-light)">A caution on method: these checks interrogate the model's <em>account</em> of its own reasoning, which is itself generated text and not a reliable trace of the underlying computation. A model may report having considered alternatives it never weighed. The value lies in what the questions force into the open for the researcher to assess — not in trusting the model's self-report.</p>
+
+      <div class="code-block" style="margin-top:20px"><button class="copy-btn" onclick="copyBlock(this)">Copy</button><span class="code-comment"># Reasoning audit — run against any AI-generated argument or interpretation</span>
+
+Audit the reasoning in the text below. Do not restate it and do
+not improve it. Assess only whether the conclusion is supported
+by the structure of the argument.
+
+=== TEXT ===
+<span class="code-placeholder">[PASTE THE AI-GENERATED REASONING, INTERPRETATION, OR
+DISCUSSION SECTION HERE]</span>
+=== END OF TEXT ===
+
+For each substantive conclusion, report:
+1. Counter-evidence present in the text that was not addressed.
+2. The strongest alternative explanation, and whether it was
+   considered.
+3. Whether the conclusion was reached before the evidence was
+   fully reviewed, and where.
+4. Any figure, range, or qualifier stated more precisely than
+   the evidence supports.
+5. Any claim attributed to a source that the source does not
+   make.
+6. Whether the conclusion rests on the full evidence or on one
+   salient clue.
+
+If a category does not apply, say so. Do not invent a fault to
+fill a row.</div>
     </div>
 
     <h3>From single answers to plausible answer sets</h3>
@@ -675,6 +776,96 @@ and any claim that needs independent database or code verification.</div>
         <td>Constrain the prompt, re-run with variations, compare outputs across models, and verify claims against the original data and published sources.</td>
       </tr>
     </table>
+  </div>
+</section>
+
+<!-- ═══ Provenance and watermarking ═══ -->
+<section id="provenance">
+  <div class="container">
+    <p class="section-label">Provenance</p>
+    <h2>Watermarking answers a different question from verification</h2>
+    <p>Text watermarking is arriving in response to regulatory transparency obligations rather than to any concern about accuracy. It is worth understanding precisely because it is easy to over-read: a watermark speaks to <em>where text came from</em>, and says nothing whatsoever about whether the text is correct, whether the analysis is sound, or whether the author behaved responsibly.</p>
+
+    <div class="card" style="margin-bottom:28px">
+      <h3>What Anthropic has announced</h3>
+      <p>Anthropic has stated that Claude models will generate text carrying an invisible statistical watermark, intended to help estimate whether Claude was involved in producing a passage. The technique works by using a cryptographic key, combined with the preceding context, to steer the model's choices among words that are broadly interchangeable — so the pattern is detectable with the key but imperceptible to a reader. Anthropic states that the watermark adds no hidden characters and encodes nothing about the user, organisation, or conversation. It is being introduced globally in connection with EU AI Act transparency obligations.</p>
+      <p style="margin-top:12px"><strong>The stated limits matter as much as the mechanism.</strong> Anthropic notes that the signal is weak or absent in short passages, in highly factual text where accuracy leaves little room for word choice, and in heavily edited text. Light editing preserves the watermark; a thorough rewrite removes it. Absence of a watermark is therefore not evidence that a passage was human-written.</p>
+      <p style="margin-top:12px;font-size:14px;color:var(--ink-light)">Details of this rollout were still developing at the time of writing (August 2026). Check the primary sources below before relying on any specific claim about coverage or detection accuracy.</p>
+      <a href="https://www.anthropic.com/news/claude-text-watermark" class="card-link">Anthropic: how Claude's text watermark works</a>
+    </div>
+
+    <h3>What a watermark can and cannot tell you</h3>
+    <table class="align-table cols-even" style="margin-top:16px">
+      <thead>
+        <tr><th>What watermarking may show</th><th>What it does not show</th><th>Research implication</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-stage" data-label="What watermarking may show">AI involvement is likely</td>
+          <td class="col-avoid" data-label="What it does not show">That the text is accurate</td>
+          <td class="col-role" data-label="Research implication">Still verify every claim</td>
+        </tr>
+        <tr>
+          <td class="col-stage" data-label="What watermarking may show">A specific provider may have contributed</td>
+          <td class="col-avoid" data-label="What it does not show">That the author acted responsibly</td>
+          <td class="col-role" data-label="Research implication">Still disclose AI use</td>
+        </tr>
+        <tr>
+          <td class="col-stage" data-label="What watermarking may show">A passage may be AI-assisted</td>
+          <td class="col-avoid" data-label="What it does not show">That the work lacks human judgement</td>
+          <td class="col-role" data-label="Research implication">Still retain authorial control</td>
+        </tr>
+        <tr>
+          <td class="col-stage" data-label="What watermarking may show">A file may carry provenance metadata</td>
+          <td class="col-avoid" data-label="What it does not show">That the analysis is valid</td>
+          <td class="col-role" data-label="Research implication">Still audit methods and data</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:36px">Watermarking is not a property of "AI text" in general</h3>
+    <p>Coverage is provider-specific and uneven. Treating a detection result as a general test for "AI writing" misreads what these systems do — and the gaps are large enough that any policy built on detection alone will fail.</p>
+
+    <table class="align-table cols-even" style="margin-top:16px">
+      <thead>
+        <tr><th>Context</th><th>Current position / likely direction</th><th>Research implication</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-stage" data-label="Context">Claude hosted text</td>
+          <td data-label="Current position / likely direction">Anthropic is moving towards invisible text watermarking</td>
+          <td class="col-role" data-label="Research implication">Treat as provenance, not truth</td>
+        </tr>
+        <tr>
+          <td class="col-stage" data-label="Context">ChatGPT images and audio</td>
+          <td data-label="Current position / likely direction">OpenAI uses provenance signals such as C2PA and SynthID for supported image and audio outputs</td>
+          <td class="col-role" data-label="Research implication">Useful for media provenance</td>
+        </tr>
+        <tr>
+          <td class="col-stage" data-label="Context">ChatGPT text</td>
+          <td data-label="Current position / likely direction">OpenAI has researched text watermarking but has publicly noted robustness and fairness concerns</td>
+          <td class="col-avoid" data-label="Research implication">Do not assume reliable text detection</td>
+        </tr>
+        <tr>
+          <td class="col-stage" data-label="Context">Hosted Qwen / DeepSeek / Kimi</td>
+          <td data-label="Current position / likely direction">Likely to face labelling and provenance pressure in regulated contexts</td>
+          <td class="col-role" data-label="Research implication">Implementation may differ</td>
+        </tr>
+        <tr>
+          <td class="col-stage" data-label="Context">Local open-weight models</td>
+          <td data-label="Current position / likely direction">Unlikely to carry provider-enforced watermarking unless the local inference stack adds it</td>
+          <td class="col-role" data-label="Research implication">Disclosure and audit trail remain essential</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top:28px">
+      <h4>What this means for research practice</h4>
+      <p><strong>Do not use watermark detection as a misconduct test.</strong> A negative result is uninformative: the text may have come from an unwatermarked model, a local model, or an edited watermarked draft. A positive result establishes probable AI involvement, which is not itself a finding of wrongdoing — legitimate, disclosed AI assistance would also be watermarked.</p>
+      <p style="margin-top:12px"><strong>Disclosure remains the mechanism that carries the weight.</strong> Provenance signals may corroborate a disclosure statement, but they cannot substitute for one. The disclosure templates in the <a href="#ethics">authorship section</a> remain the operative practice.</p>
+      <p style="margin-top:12px"><strong>Provenance and verification are separate obligations.</strong> Knowing that Claude wrote a paragraph tells you nothing about whether its statistical interpretation is right. The checks in the <a href="#verification">verification section</a> apply identically to watermarked and unwatermarked text.</p>
+      <a href="https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content" class="card-link">EU Code of Practice on marking and labelling AI-generated content</a>
+    </div>
   </div>
 </section>
 
@@ -796,8 +987,8 @@ and any claim that needs independent database or code verification.</div>
 
         <div class="platform" data-tags="literature">
           <div class="platform-type">Literature · Notebooks</div>
-          <h4>NotebookLM (Google)</h4>
-          <p>Source-grounded chat over uploaded documents. Best with 5–15 curated sources on a focused topic. Generates audio overviews and summaries. Does not replace systematic search or formal synthesis.</p>
+          <h4>Gemini Notebook (Google)</h4>
+          <p>Source-grounded chat over uploaded documents; renamed from NotebookLM in July 2026. Best with 5–15 curated sources on a focused topic. Generates audio overviews and summaries, and now offers sandboxed code execution for data analysis on paid tiers. Does not replace systematic search or formal synthesis.</p>
           <div class="platform-tags"><span class="platform-tag literature">Literature</span><span class="platform-tag secure">Secure (Workspace)</span></div>
         </div>
 
@@ -1057,7 +1248,7 @@ a claim, do not fabricate one.</div>
   <div class="container">
     <p class="section-label">Sources</p>
     <h2>Primary and official links</h2>
-    <p>All links were checked for this build in May 2026. Where a source is behind a paywall, the DOI or arXiv preprint is provided.</p>
+    <p>Links were checked for this build in August 2026. Where a source is behind a paywall, the DOI or arXiv preprint is provided.</p>
 
     <div class="source-group">
       <h3>Research method and risk</h3>
@@ -1075,8 +1266,38 @@ a claim, do not fabricate one.</div>
           <span class="source-annotation">Shows that hallucination is a mathematical consequence of imperfect fact classification, not a fixable bug. The foundation for the verification-first approach taken throughout this guide.</span>
         </li>
         <li>
+          <a href="https://doi.org/10.3390/ai7080311">Galitsky, Discourse Structure as an Interpretable Signal for Detecting Hallucinated Chain-of-Thought Reasoning in Large Language Models (AI, 2026)</a>
+          <span class="source-annotation">Argues that hallucination is not only factual but structural: reasoning can be fluent and internally consistent while suppressing counter-evidence, closing prematurely on one hypothesis, and resting on a single salient clue. The basis for the reasoning-audit checks in the verification section. Note that the empirical work is largely synthetic-benchmark based with preliminary external validation, so the diagnostic framing is better supported than any claim about detection accuracy.</span>
+        </li>
+        <li>
           <a href="https://doi.org/10.1038/s41586-026-10265-5">Towards end-to-end automation of AI research (Nature, 2026)</a>
           <span class="source-annotation">Recent exploration of agentic AI in the research pipeline. Demonstrates both capability and the verification challenges that remain.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3>Provenance, watermarking and transparency</h3>
+      <ul class="source-list">
+        <li>
+          <a href="https://www.anthropic.com/news/claude-text-watermark">Anthropic, How Claude's text watermark works (2026)</a>
+          <span class="source-annotation">The provider's own account of the mechanism, what the watermark does and does not encode, and its stated limits on short, factual, or heavily edited text.</span>
+        </li>
+        <li>
+          <a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content">Anthropic support: how Claude marks AI-generated content</a>
+          <span class="source-annotation">Practical detail on coverage across products and output types.</span>
+        </li>
+        <li>
+          <a href="https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content">European Commission, Code of Practice on Transparency of AI-generated Content (2026)</a>
+          <span class="source-annotation">The regulatory driver behind provider watermarking, supporting Article 50 of the EU AI Act. Voluntary, but shaping provider behaviour globally.</span>
+        </li>
+        <li>
+          <a href="https://artificialintelligenceact.eu/transparency-rules-article-50/">EU AI Act, Article 50 transparency obligations</a>
+          <span class="source-annotation">The underlying legal requirement for marking synthetic content in machine-readable form.</span>
+        </li>
+        <li>
+          <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">Google, NotebookLM is now Gemini Notebook (July 2026)</a>
+          <span class="source-annotation">The product rename referenced throughout this guide, alongside the addition of sandboxed code execution.</span>
         </li>
       </ul>
     </div>
