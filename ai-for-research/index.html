@@ -7,6 +7,7 @@
 
 
 
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>
 /* ── Reset & base ────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -333,19 +334,22 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
 .search-results a{display:block}.search-result-heading{display:block;font-weight:700}.search-results small{font-size:10px;margin:5px 0}.search-excerpt{display:block;font-size:12px;line-height:1.6;font-weight:400;color:var(--ink-light)}.search-more{min-height:44px;padding:8px 10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:12px;margin-top:8px}.search-more[hidden]{display:none}
 </style>
 <style>
-/* Original photographic identity, integrated with the Atlas editorial system. */
-.hero .container{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px 40px;align-items:center}
-.hero-original-title{font-size:clamp(25px,2.5vw,32px);line-height:1.25;margin:14px 0 22px;color:var(--accent)}
-.hero h1{font-size:clamp(46px,4.4vw,64px);max-width:none;letter-spacing:-.045em;line-height:1.06}
-.hero-visual{margin:0;min-width:0;min-height:440px;align-self:stretch;background:#e9ece5;border-top:2px solid var(--accent);display:flex;align-items:center;overflow:hidden}
-.hero-visual img{width:100%;height:auto;display:block;aspect-ratio:748/555;object-fit:contain}
-.hero .atlas-entry{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-left:0;border-top:1px solid var(--border);padding:28px 0 0;align-self:auto}
-.hero .atlas-entry h2{grid-column:1/-1;font-size:26px;margin:0 0 20px}
-.hero .atlas-entry>a{font-size:16px;padding:18px 0;min-width:0}
-.hero .atlas-entry p{grid-column:1/-1;margin-top:10px;font-size:12px}
-@media(max-width:900px){.hero .container{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}.hero h1{font-size:46px}.hero-original-title{font-size:27px}.hero-visual{min-height:360px}.hero .atlas-entry{gap:0 20px}.hero .atlas-entry>a{font-size:14px}}
-@media(max-width:650px){.hero{padding-top:0}.hero .container{display:flex;flex-direction:column;gap:0;align-items:stretch}.hero-visual{order:-1;min-height:0;border-top:0;margin:0 -20px 28px;align-self:auto}.hero-visual img{width:100%;height:auto;object-fit:contain}.hero-original-title{font-size:26px;margin-bottom:20px}.hero h1{font-size:clamp(42px,11.8vw,54px)}.hero .atlas-entry{display:block;margin-top:28px;padding-top:24px}.hero .atlas-entry h2{font-size:23px}.hero .atlas-entry>a{font-size:15px}.hero .atlas-entry p{margin-top:18px}}
-@media print{.hero .container{display:block}.hero-visual{min-height:0;max-width:110mm;margin:18px 0;border:0}.hero h1{font-size:32pt}.hero-original-title{font-size:18pt}.hero .atlas-entry{display:none!important}}
+/* Original fafe73c photographic hero; Atlas routes remain immediately below. */
+.hero{padding:96px 0 72px;background:linear-gradient(135deg,rgba(26,26,46,.82) 0%,rgba(26,26,46,.6) 50%,rgba(26,26,46,.45) 100%),url('hero-research.jpg') center/cover no-repeat;color:#fff}
+.hero .container{display:block;max-width:900px;padding:0 24px}
+.hero .section-label{font:600 12px/1.7 'Source Sans 3','Segoe UI',system-ui,sans-serif;letter-spacing:.08em;margin:0 0 8px;color:rgba(255,255,255,.9)}
+.hero h1{font:700 clamp(2rem,4vw,2.8rem)/1.25 'Source Serif 4',Georgia,serif;letter-spacing:-.02em;max-width:none;margin:0 0 20px;color:#fff}
+.hero .lead{font:400 1.15rem/1.65 'Source Sans 3','Segoe UI',system-ui,sans-serif;max-width:640px;color:rgba(255,255,255,.95)}
+.hero-actions{gap:12px;margin-top:28px}.hero-actions .btn{font:600 14px/1.7 'Source Sans 3','Segoe UI',system-ui,sans-serif;padding:10px 20px;border-radius:6px;flex:none}
+.hero .btn-primary{background:#2d5a27;border:1.5px solid #2d5a27;color:white}.hero .btn-primary:hover{background:#1e3d1a;border-color:#1e3d1a}
+.hero .btn-outline{border:1.5px solid rgba(255,255,255,.7);color:white;background:transparent}.hero .btn-outline:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.12)}
+.hero .hero-meta{font:400 13px/1.7 'Source Sans 3','Segoe UI',system-ui,sans-serif;margin-top:24px;color:rgba(255,255,255,.9)}.hero .hero-meta a{color:rgba(255,255,255,.95)}
+.hero :focus-visible{outline-color:#fff}
+.atlas-hero-continuation{padding-top:32px;padding-bottom:36px}.atlas-hero-continuation .hero-message{font:400 clamp(26px,3vw,36px)/1.25 var(--serif);margin:0 0 28px;color:var(--ink)}.hero-message em{color:var(--accent)}
+.atlas-hero-continuation .atlas-entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-left:0;border-top:1px solid var(--border);padding:24px 0 0;margin:0}.atlas-hero-continuation .atlas-entry h2,.atlas-hero-continuation .atlas-entry p{grid-column:1/-1}.atlas-hero-continuation .atlas-entry h2{margin:0 0 20px}
+@media(max-width:768px){.hero{padding:72px 0 48px}}
+@media(max-width:650px){.hero-actions .btn{flex:1 1 130px}.atlas-hero-continuation .atlas-entry{display:block}.atlas-hero-continuation{padding-top:28px}}
+@media print{.hero{background:none!important;color:#000;padding:20px 0}.hero h1,.hero .lead,.hero .section-label,.hero .hero-meta,.hero .hero-meta a{color:#000}.atlas-hero-continuation .atlas-entry{display:none}}
 </style>
 </head>
 <body>
@@ -377,15 +381,16 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
 <main id="main" class="atlas-main" tabindex="-1"><noscript data-review-addition="no-javascript-fallback"><style>.tab-bar{display:none}.atlas-search,.rail-tools,.reveal-button{display:none!important}@media(max-width:1199px){.site-nav{height:auto;position:relative}.nav-inner{flex-wrap:wrap}.nav-links{display:block;position:static;width:100%;max-height:none;order:10}.nav-hamburger{display:none!important}}</style><p class="container">The complete guide is available without JavaScript. Task links lead to the original table; prompts and videos open with their disclosure controls. Clipboard copying and local search require JavaScript.</p></noscript><header class="hero" id="hero">
   <div class="container"><div class="hero-copy">
     <p class="section-label" data-baseline-id="b0013">Tony Myers · Birmingham Newman University</p>
-    <p class="hero-original-title" data-baseline-id="b0014">Generative AI for Research</p><h1 data-review-addition="approved-headline">Accelerate work.<br><em>Retain judgement.</em></h1>
+    <h1 data-baseline-id="b0014">Generative AI for Research</h1>
     <p class="lead" data-baseline-id="b0015">A practical, secure, and methodologically sceptical guide for researchers who want AI to accelerate work without outsourcing judgement. This guide is designed to be useful whether or not you attended the accompanying workshop — every claim stands on its own sources and reasoning.</p>
     <div class="hero-actions">
       <a href="#workflow" class="btn btn-primary" data-baseline-id="b0016">Explore the workflow</a>
       <a href="#platforms" class="btn btn-outline" data-baseline-id="b0017">Choose a platform</a>
     </div>
     <p class="hero-meta" data-baseline-id="b0018">Updated 8 December 2026 · Companion to <a href="https://tony-myers.github.io/AI-for-education/index.html" data-baseline-id="b0019">The AI-Powered Academic</a></p>
-  </div><figure class="hero-visual" data-review-addition="restored-original-hero"><img src="hero-research.jpg" width="748" height="555" loading="eager" fetchpriority="high" decoding="async" alt="An open research book with diagrams and a network of connected nodes."></figure><nav class="atlas-entry" aria-label="Ways to use this guide" data-review-addition="three-entry-routes"><h2 id="atlas-heading-1">Enter where your question begins.</h2><a href="#principles"><span>01</span>Read the guide<small>Follow the chapters, with next-step links.</small></a><a href="#workflow"><span>02</span>Find a research task<small>Identify a useful role and its boundary.</small></a><a href="#atlas-explore"><span>03</span>Explore evidence and examples<small>Inspect findings, prompts and demonstrations.</small></a><p>These routes are entry points, not a required research sequence.</p></nav></div>
+  </div></div>
 </header>
+<div class="container atlas-hero-continuation" data-review-addition="hero-entry-continuation"><p class="hero-message" data-review-addition="approved-headline">Accelerate work. <em>Retain judgement.</em></p><nav class="atlas-entry" aria-label="Ways to use this guide" data-review-addition="three-entry-routes"><h2 id="atlas-heading-1">Enter where your question begins.</h2><a href="#principles"><span>01</span>Read the guide<small>Follow the chapters, with next-step links.</small></a><a href="#workflow"><span>02</span>Find a research task<small>Identify a useful role and its boundary.</small></a><a href="#atlas-explore"><span>03</span>Explore evidence and examples<small>Inspect findings, prompts and demonstrations.</small></a><p>These routes are entry points, not a required research sequence.</p></nav></div>
 
 <!-- ═══ Principles ═══ -->
 <section id="principles">
