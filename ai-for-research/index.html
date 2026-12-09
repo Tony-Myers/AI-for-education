@@ -328,7 +328,11 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
 
 @page{margin:14mm}
 
-.chapter-link::before{content:attr(data-chapter);font:italic 14px var(--serif);width:20px;flex:none;color:var(--accent)}.section-label[data-chapter]::before{content:attr(data-chapter)" / ";}</style></head>
+.chapter-link::before{content:attr(data-chapter);font:italic 14px var(--serif);width:20px;flex:none;color:var(--accent)}.section-label[data-chapter]::before{content:attr(data-chapter)" / ";}</style><style>
+/* Full-text search result layout; the approved page design is unchanged. */
+.search-results a{display:block}.search-result-heading{display:block;font-weight:700}.search-results small{font-size:10px;margin:5px 0}.search-excerpt{display:block;font-size:12px;line-height:1.6;font-weight:400;color:var(--ink-light)}.search-more{min-height:44px;padding:8px 10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:12px;margin-top:8px}.search-more[hidden]{display:none}
+</style>
+</head>
 <body>
 
 <!-- ═══ Navigation ═══ -->
@@ -349,7 +353,7 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
       <a href="#ethics" data-baseline-id="b0009" class="chapter-link" data-chapter="10">Ethics</a>
       <a href="#future" data-baseline-id="b0010" class="chapter-link" data-chapter="11">Future</a>
       <a href="#sources" data-baseline-id="b0011" class="chapter-link" data-chapter="12">Sources</a>
-    <div class="atlas-search" data-review-addition="local-search"><label for="atlas-search">Search this guide</label><input id="atlas-search" type="search" placeholder="Headings, prompts, examples" autocomplete="off" aria-controls="atlas-search-results"><p id="atlas-search-count" class="search-count" role="status" aria-live="polite"></p><ul id="atlas-search-results" class="search-results"></ul></div><div class="rail-tools enhancement-control" data-review-addition="disclosure-controls"><button id="expand-guide" type="button">Expand all</button><button id="collapse-guide" type="button">Collapse details</button></div><p class="chapter-footer" data-review-addition="rail-guidance">Cautions stay beside the claims they qualify. Search runs in this page; no query is sent or stored.</p></div>
+    <div class="atlas-search" data-review-addition="local-search"><label for="atlas-search">Search this guide</label><input id="atlas-search" type="search" placeholder="Search the full guide" autocomplete="off" aria-controls="atlas-search-results"><p id="atlas-search-count" class="search-count" role="status" aria-live="polite"></p><ul id="atlas-search-results" class="search-results"></ul></div><div class="rail-tools enhancement-control" data-review-addition="disclosure-controls"><button id="expand-guide" type="button">Expand all</button><button id="collapse-guide" type="button">Collapse details</button></div><p class="chapter-footer" data-review-addition="rail-guidance">Cautions stay beside the claims they qualify. Search runs in this page; no query is sent or stored.</p></div>
     <a href="https://tony-myers.github.io/AI-for-education/index.html" class="nav-parent" data-baseline-id="b0012">← Education site</a>
   </div>
 </nav>
@@ -1716,16 +1720,91 @@ taskNodes.forEach(a=>a.addEventListener('click',e=>{
 const revealButton=document.getElementById('stability-reveal'),answer=document.getElementById('stability-answer');
 answer.hidden=true;revealButton.setAttribute('aria-expanded','false');
 revealButton.addEventListener('click',()=>{const expanded=revealButton.getAttribute('aria-expanded')==='true';answer.hidden=expanded;revealButton.setAttribute('aria-expanded',String(!expanded));revealButton.textContent=expanded?'Inspect the supplied evidence':'Hide the explanation';});
+// Build once from the canonical document, including closed disclosures and the All platforms panel.
+// No requests, query logging, persistence, model calls or external search dependency.
 const search=document.getElementById('atlas-search'),results=document.getElementById('atlas-search-results'),searchStatus=document.getElementById('atlas-search-count');
-const searchIndex=[];
-document.querySelectorAll('main h2[id],main h3[id],main h4[id]').forEach(h=>{const container=h.closest('.example-box,.exercise-box');searchIndex.push({id:h.id,label:h.textContent.trim(),text:(container||h).textContent.toLowerCase(),context:h.closest('section')?.querySelector('h2')?.textContent||'Guide'});});
-document.querySelectorAll('.prompt-disclosure,.video-disclosure').forEach(d=>{searchIndex.push({id:d.id,label:d.querySelector('summary').textContent.trim(),text:d.textContent.toLowerCase(),context:d.classList.contains('prompt-disclosure')?'Prompt':'Video example'});});
-search.addEventListener('input',()=>{
-  results.replaceChildren();const q=search.value.trim().toLowerCase();if(!q){searchStatus.textContent='';return;}
-  const words=q.split(/\s+/),matches=searchIndex.filter(item=>words.every(w=>item.text.includes(w)));
-  searchStatus.textContent=matches.length?`${Math.min(matches.length,12)} of ${matches.length} matching entries.`:'No matching headings, prompts or examples.';
-  for(const item of matches.slice(0,12)){const li=document.createElement('li'),a=document.createElement('a'),label=document.createElement('span'),context=document.createElement('small');a.href='#'+item.id;label.textContent=item.label;context.textContent=item.context;a.append(label,context);li.append(a);results.append(li);}
-});
+const normaliseSearch=text=>text.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const excludedSearch='script,style,noscript,nav,button,.copy-btn,.video-fallback,.task-grid,#task-selection,#atlas-explore,.tab-bar,.tab-panel:not(#panel-all),.section-label,.atlas-kicker,.atlas-type,.illustration-label,.cycle-num';
+const atomicSearch='.platform,.source-list li,.prompt-disclosure,.video-disclosure,.tier,.answer-tier,.param,.valid-item,.brief-item,.classify-row,.disclosure,.future-example,.warning-box,.audience-note';
+const searchHeadings=[...document.querySelectorAll('main h1,main h2,main h3,main h4')].filter(h=>!h.closest(excludedSearch));
+let searchTargetNumber=0;
+function searchAnchor(el){if(!el.id){do{searchTargetNumber++;}while(document.getElementById('search-target-'+searchTargetNumber));el.id='search-target-'+searchTargetNumber;}return el.id;}
+function searchText(el){
+  if(el.tagName==='TR')return [...el.cells].map(c=>c.textContent.trim()).join(' · ');
+  const copy=el.cloneNode(true);copy.querySelectorAll('script,style,noscript,button,iframe,.video-fallback,.chapter-next').forEach(n=>n.remove());
+  copy.querySelectorAll('p,h1,h2,h3,h4,summary,li,div,br,.source-annotation').forEach(n=>{n.before(document.createTextNode(' '));n.after(document.createTextNode(' '));});
+  return copy.textContent.replace(/\s+/g,' ').trim();
+}
+function searchHeading(el){
+  const own=el.matches('h1,h2,h3,h4')?el:el.querySelector('h1,h2,h3,h4');if(own)return own;
+  const section=el.closest('section,header.hero')||document.querySelector('main');
+  const headings=searchHeadings.filter(h=>(h.closest('section,header.hero')||document.querySelector('main'))===section);
+  let previous=headings[0];for(const h of headings){if(h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)previous=h;}return previous;
+}
+const searchBlocks=new Set(),searchWalker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+let searchNode;
+while((searchNode=searchWalker.nextNode())){
+  const parent=searchNode.parentElement;if(!searchNode.textContent.trim()||parent.closest(excludedSearch))continue;
+  const block=parent.closest(atomicSearch)||parent.closest('tr')||parent.closest('p,li,figcaption,h1,h2,h3,h4,dt,dd')||parent;
+  if(!block.closest(excludedSearch))searchBlocks.add(block);
+}
+const searchGroups=new Map();
+for(const block of searchBlocks){
+  const text=searchText(block);if(!text)continue;
+  const atomic=block.matches(atomicSearch),heading=searchHeading(block),chapter=block.closest('section')?.querySelector('h2')?.textContent.trim()||'AI for Research';
+  let label=heading?.textContent.trim()||chapter,kind='Guide';
+  if(block.matches('.source-list li')){label=block.querySelector('a')?.textContent.trim()||label;kind='Reference';}
+  else if(block.matches('.prompt-disclosure,.video-disclosure')){label=block.querySelector('summary').textContent.trim();kind=block.classList.contains('prompt-disclosure')?'Prompt':'Video';}
+  else if(block.matches('.platform'))kind='Platform';
+  else if(block.matches('tr'))kind='Table';
+  const key=atomic?searchAnchor(block):searchAnchor(heading||block);
+  if(!searchGroups.has(key))searchGroups.set(key,{label,heading:normaliseSearch(label),chapter,chunks:[],order:searchGroups.size});
+  const group=searchGroups.get(key);group.chunks.push({id:searchAnchor(block),text,normalised:normaliseSearch(text),kind,isHeading:block.matches('h1,h2,h3,h4')});
+}
+const searchIndex=[...searchGroups.values()];
+function searchExcerpt(text,phrase,words){
+  const lower=text.toLowerCase();let at=lower.indexOf(phrase);if(at<0){const positions=words.map(w=>lower.indexOf(w)).filter(i=>i>=0);at=positions.length?Math.min(...positions):0;}
+  let start=Math.max(0,at-45),end=Math.min(text.length,start+165);
+  if(start){const space=text.indexOf(' ',start);if(space>=0&&space<at)start=space+1;}
+  if(end<text.length){const space=text.lastIndexOf(' ',end);if(space>at)end=space;}
+  return(start?'…':'')+text.slice(start,end)+(end<text.length?'…':'');
+}
+let searchMatches=[],searchLimit=12;
+const moreSearch=document.createElement('button');moreSearch.type='button';moreSearch.className='search-more';moreSearch.hidden=true;results.after(moreSearch);
+function drawSearchResults(){
+  results.replaceChildren();
+  searchStatus.textContent=searchMatches.length?`Showing ${Math.min(searchLimit,searchMatches.length)} of ${searchMatches.length} matching topics or entries.`:'No matching content. Try fewer words or a different term.';
+  for(const item of searchMatches.slice(0,searchLimit)){
+    const li=document.createElement('li'),a=document.createElement('a'),label=document.createElement('span'),context=document.createElement('small'),excerpt=document.createElement('span');
+    a.href='#'+item.id;label.className='search-result-heading';label.textContent=item.label;context.textContent=item.kind+' · '+item.chapter;excerpt.className='search-excerpt';excerpt.textContent=item.excerpt;
+    a.append(label,context,excerpt);li.append(a);results.append(li);
+  }
+  moreSearch.hidden=searchLimit>=searchMatches.length;moreSearch.textContent='Show more results';
+}
+function updateSearch(){
+  const phrase=normaliseSearch(search.value);searchLimit=12;searchMatches=[];
+  if(!phrase){results.replaceChildren();searchStatus.textContent='';moreSearch.hidden=true;return;}
+  const words=[...new Set(phrase.split(' '))],seen=new Set();
+  for(const group of searchIndex){
+    const headingExact=group.heading===phrase,headingPhrase=group.heading.includes(phrase);
+    let best=null;
+    for(const chunk of group.chunks){
+      const combined=group.heading+' '+chunk.normalised;if(!words.every(w=>combined.includes(w)))continue;
+      const bodyPhrase=chunk.normalised.includes(phrase),score=(headingExact?10000:headingPhrase?5000:0)+(bodyPhrase?1000:0)+words.filter(w=>group.heading.includes(w)).length*50+(chunk.isHeading?0:20);
+      if(!best||score>best.score){let excerptText=chunk.text;if(chunk.isHeading){const body=group.chunks.find(c=>!c.isHeading);if(body)excerptText=body.text;}best={id:headingExact?group.chunks.find(c=>c.isHeading)?.id||chunk.id:chunk.id,label:group.label,chapter:group.chapter,kind:chunk.kind,score,order:group.order,excerpt:searchExcerpt(excerptText,phrase,words)};}
+    }
+    if(best)searchMatches.push(best);
+  }
+  searchMatches.sort((a,b)=>b.score-a.score||a.order-b.order);
+  searchMatches=searchMatches.filter(item=>{const signature=normaliseSearch(item.excerpt);if(seen.has(signature))return false;seen.add(signature);return true;});
+  drawSearchResults();
+}
+search.addEventListener('input',updateSearch);
+search.addEventListener('search',updateSearch); // Safari's native clear/search action.
+moreSearch.addEventListener('click',()=>{const previous=searchLimit;searchLimit+=12;drawSearchResults();results.children[previous]?.querySelector('a').focus();});
+
+// Resolve shareable passage anchors after the local index has assigned them.
+if(location.hash.startsWith('#search-target-'))followHash(false);
 document.getElementById('expand-guide').addEventListener('click',()=>{document.querySelectorAll('main details').forEach(d=>d.open=true);announce('All prompts, videos and supplementary explanations expanded.');});
 document.getElementById('collapse-guide').addEventListener('click',()=>{document.querySelectorAll('main details').forEach(d=>d.open=false);announce('Supplementary content collapsed. Essential guidance and qualifications remain visible.');});
 const printState=new Map();
