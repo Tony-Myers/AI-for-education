@@ -332,6 +332,21 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
 /* Full-text search result layout; the approved page design is unchanged. */
 .search-results a{display:block}.search-result-heading{display:block;font-weight:700}.search-results small{font-size:10px;margin:5px 0}.search-excerpt{display:block;font-size:12px;line-height:1.6;font-weight:400;color:var(--ink-light)}.search-more{min-height:44px;padding:8px 10px;border:1px solid var(--border);background:transparent;color:var(--accent);font-size:12px;margin-top:8px}.search-more[hidden]{display:none}
 </style>
+<style>
+/* Original photographic identity, integrated with the Atlas editorial system. */
+.hero .container{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px 40px;align-items:center}
+.hero-original-title{font-size:clamp(25px,2.5vw,32px);line-height:1.25;margin:14px 0 22px;color:var(--accent)}
+.hero h1{font-size:clamp(46px,4.4vw,64px);max-width:none;letter-spacing:-.045em;line-height:1.06}
+.hero-visual{margin:0;min-width:0;min-height:440px;align-self:stretch;background:#e9ece5;border-top:2px solid var(--accent);display:flex;align-items:center;overflow:hidden}
+.hero-visual img{width:100%;height:auto;display:block;aspect-ratio:748/555;object-fit:contain}
+.hero .atlas-entry{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-left:0;border-top:1px solid var(--border);padding:28px 0 0;align-self:auto}
+.hero .atlas-entry h2{grid-column:1/-1;font-size:26px;margin:0 0 20px}
+.hero .atlas-entry>a{font-size:16px;padding:18px 0;min-width:0}
+.hero .atlas-entry p{grid-column:1/-1;margin-top:10px;font-size:12px}
+@media(max-width:900px){.hero .container{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}.hero h1{font-size:46px}.hero-original-title{font-size:27px}.hero-visual{min-height:360px}.hero .atlas-entry{gap:0 20px}.hero .atlas-entry>a{font-size:14px}}
+@media(max-width:650px){.hero{padding-top:0}.hero .container{display:flex;flex-direction:column;gap:0;align-items:stretch}.hero-visual{order:-1;min-height:0;border-top:0;margin:0 -20px 28px;align-self:auto}.hero-visual img{width:100%;height:auto;object-fit:contain}.hero-original-title{font-size:26px;margin-bottom:20px}.hero h1{font-size:clamp(42px,11.8vw,54px)}.hero .atlas-entry{display:block;margin-top:28px;padding-top:24px}.hero .atlas-entry h2{font-size:23px}.hero .atlas-entry>a{font-size:15px}.hero .atlas-entry p{margin-top:18px}}
+@media print{.hero .container{display:block}.hero-visual{min-height:0;max-width:110mm;margin:18px 0;border:0}.hero h1{font-size:32pt}.hero-original-title{font-size:18pt}.hero .atlas-entry{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -369,7 +384,7 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
       <a href="#platforms" class="btn btn-outline" data-baseline-id="b0017">Choose a platform</a>
     </div>
     <p class="hero-meta" data-baseline-id="b0018">Updated 8 December 2026 · Companion to <a href="https://tony-myers.github.io/AI-for-education/index.html" data-baseline-id="b0019">The AI-Powered Academic</a></p>
-  </div><nav class="atlas-entry" aria-label="Ways to use this guide" data-review-addition="three-entry-routes"><h2 id="atlas-heading-1">Enter where your question begins.</h2><a href="#principles"><span>01</span>Read the guide<small>Follow the chapters, with next-step links.</small></a><a href="#workflow"><span>02</span>Find a research task<small>Identify a useful role and its boundary.</small></a><a href="#atlas-explore"><span>03</span>Explore evidence and examples<small>Inspect findings, prompts and demonstrations.</small></a><p>These routes are entry points, not a required research sequence.</p></nav></div>
+  </div><figure class="hero-visual" data-review-addition="restored-original-hero"><img src="hero-research.jpg" width="748" height="555" loading="eager" fetchpriority="high" decoding="async" alt="An open research book with diagrams and a network of connected nodes."></figure><nav class="atlas-entry" aria-label="Ways to use this guide" data-review-addition="three-entry-routes"><h2 id="atlas-heading-1">Enter where your question begins.</h2><a href="#principles"><span>01</span>Read the guide<small>Follow the chapters, with next-step links.</small></a><a href="#workflow"><span>02</span>Find a research task<small>Identify a useful role and its boundary.</small></a><a href="#atlas-explore"><span>03</span>Explore evidence and examples<small>Inspect findings, prompts and demonstrations.</small></a><p>These routes are entry points, not a required research sequence.</p></nav></div>
 </header>
 
 <!-- ═══ Principles ═══ -->
@@ -466,7 +481,7 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
       <h3 data-baseline-id="b0063" id="guide-b0063">Sandboxed analysis</h3>
       <p data-baseline-id="b0064">Use AI to draft deterministic R or Python code, not to calculate complex statistics inside a free-text chat window. A sandboxed environment runs the generated code in isolation, which can limit access to the host system. Reproducibility additionally requires retained code, data, dependencies, settings and execution records. Julius AI provides one such sandbox, with model selection, a connected code environment, and R/Python support.</p>
       <!-- Video: Julius demo -->
-      <details class="video-disclosure" id="atlas-video-2" data-review-addition="video-disclosure-2"><summary>Watch: Julius AI sandboxed analysis demo</summary><div class="video-embed">
+      <details class="video-disclosure" id="atlas-video-2" open="" data-review-addition="video-disclosure-2"><summary>Watch: Julius AI sandboxed analysis demo</summary><div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/XuGjVXW5Q5E" title="Julius AI sandboxed analysis demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe>
       </div><p class="video-caption" data-baseline-id="b0065">Demo: Using Julius AI's sandboxed R environment with model selection and connected data.</p><p class="video-fallback"><a href="https://www.youtube-nocookie.com/embed/XuGjVXW5Q5E">Open this video directly</a></p></details>
 
@@ -554,7 +569,7 @@ html{scroll-padding-top:100px}body{font-size:17px;line-height:1.72}button,input{
     <div class="card"><span class="atlas-type" data-review-addition="component-purpose">Practice / demonstration</span>
       <h3 data-baseline-id="b0100" id="guide-b0100">Delegating a research task</h3>
       <p data-baseline-id="b0101">The recording below shows a research task delegated to an agent in the Claude desktop app, which reads files, writes code, runs it and produces outputs with limited intervention.</p>
-      <details class="video-disclosure" id="atlas-video-6" data-review-addition="video-disclosure-6"><summary>Watch: Delegating a research task to an AI agent</summary><div class="video-embed">
+      <details class="video-disclosure" id="atlas-video-6" open="" data-review-addition="video-disclosure-6"><summary>Watch: Delegating a research task to an AI agent</summary><div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/dOr78aLoCWE" title="Delegating a research task to an AI agent" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe>
       </div><p class="video-caption" data-baseline-id="b0102">Demo: delegating a research task to an agent (recorded October 2026).</p><p class="video-fallback"><a href="https://www.youtube-nocookie.com/embed/dOr78aLoCWE">Open this video directly</a></p></details>
 
@@ -994,7 +1009,7 @@ fill a row.</div></details>
     <div class="card" style="margin-top:16px"><span class="atlas-type" data-review-addition="component-purpose">Practice / demonstration</span>
       <h4 data-baseline-id="b0308" id="guide-b0308">When AI gets statistics wrong</h4>
       <p data-baseline-id="b0309">The video below demonstrates a case where a model produces a confident but incorrect interpretation of statistical output. This is not a rare edge case — it is the default risk when statistical reasoning is delegated to a language model without independent verification. The model may identify the correct test, report plausible numbers, and still misinterpret what they mean.</p>
-      <details class="video-disclosure" id="atlas-video-9" data-review-addition="video-disclosure-9"><summary>Watch: Incorrect interpretation of statistical output</summary><div class="video-embed">
+      <details class="video-disclosure" id="atlas-video-9" open="" data-review-addition="video-disclosure-9"><summary>Watch: Incorrect interpretation of statistical output</summary><div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/R3Kk1JZMt5o" title="Incorrect interpretation of statistical output" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe>
       </div><p class="video-caption" data-baseline-id="b0310">Demo: An LLM producing confident but incorrect interpretation of statistical output.</p><p class="video-fallback"><a href="https://www.youtube-nocookie.com/embed/R3Kk1JZMt5o">Open this video directly</a></p></details>
 
@@ -1515,7 +1530,7 @@ a claim, do not fabricate one.</div></details>
         <strong>Practical example</strong>
         A LoRA adapter trained on annotated statistical claims (correct vs. overclaimed vs. under-reported) can be applied to a small open-weight model to produce a manuscript screening tool. A successful adapter may add domain specificity; the base model provides language capability. The researcher must still validate the tool against known-good and known-bad examples before trusting its output.
       </div>
-      <details class="video-disclosure" id="atlas-video-11" data-review-addition="video-disclosure-11"><summary>Watch: Ouro small thinker LoRA demo</summary><div class="video-embed" style="margin-top:16px">
+      <details class="video-disclosure" id="atlas-video-11" open="" data-review-addition="video-disclosure-11"><summary>Watch: Ouro small thinker LoRA demo</summary><div class="video-embed" style="margin-top:16px">
         <iframe src="https://www.youtube-nocookie.com/embed/gVvhyOzFPZA" title="Ouro small thinker LoRA demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy"></iframe>
       </div><p class="video-caption" data-baseline-id="b0563">Demo: Fine-tuning a small thinking model (Ouro) with LoRA adapters for statistical claim evaluation.</p><p class="video-fallback"><a href="https://www.youtube-nocookie.com/embed/gVvhyOzFPZA">Open this video directly</a></p></details>
 
