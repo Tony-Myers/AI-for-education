@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A practical guide to using generative AI across the research workflow, with secure platform choices, local AI options, verification and reasoning-audit protocols, AI watermarking and provenance, and authorship guidance. By Tony Myers, Birmingham Newman University.">
+<meta name="description" content="A practical guide to using generative AI across the research workflow, including briefing and supervising AI agents, with secure platform choices, local AI options, verification and reasoning-audit protocols, AI watermarking and provenance, and authorship guidance. By Tony Myers, Birmingham Newman University.">
 <title>AI for Research — Tony Myers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,6 +258,25 @@ p+p{margin-top:16px}
 .exercise-box{border:2px dashed var(--blue);border-radius:var(--radius);padding:28px;margin:24px 0;background:var(--blue-light)}
 .exercise-box h4{color:var(--blue);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
 
+/* ── Agent workflows ─────────────────────────────────────── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.compare-col{padding:22px;border:1px solid var(--border);border-radius:var(--radius);background:#fff}
+.compare-col h4{margin-bottom:8px}
+.compare-col ul{padding-left:18px;font-size:15px;color:var(--ink-light);line-height:1.6}
+.compare-col.agent{border-top:4px solid var(--blue)}
+.compare-col.chat{border-top:4px solid var(--accent)}
+.brief-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.brief-item{padding:16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
+.brief-item strong{display:block;font-family:var(--serif);margin-bottom:4px}
+.brief-item span{font-size:14px;color:var(--ink-light);line-height:1.5;display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.stat{padding:18px;background:var(--paper-warm);border-radius:var(--radius);text-align:center}
+.stat-num{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--blue);line-height:1.1}
+.stat p{font-size:13px;color:var(--ink-light);margin-top:6px;line-height:1.45}
+.warning-box{border-left:4px solid var(--red);background:var(--red-light);padding:18px 22px;border-radius:0 var(--radius) var(--radius) 0;margin:20px 0;font-size:15px}
+.warning-box strong{color:var(--red)}
+@media(max-width:768px){.compare-grid,.stat-grid{grid-template-columns:1fr}.brief-grid{grid-template-columns:1fr 1fr}}
+
 /* ── Audience note ───────────────────────────────────────── */
 .audience-note{font-size:13px;color:var(--ink-light);padding:10px 14px;background:var(--paper-warm);border-radius:var(--radius);margin-bottom:20px;line-height:1.5;font-style:italic}
 
@@ -300,11 +319,12 @@ p+p{margin-top:16px}
 <nav class="site-nav" id="top">
   <div class="nav-inner">
     <a href="#top" class="nav-brand">AI for Research</a>
-    <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">
+    <button class="nav-hamburger" onclick="this.setAttribute('aria-expanded',document.querySelector('.nav-links').classList.toggle('open'))" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
       <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
       <a href="#workflow">Workflow</a>
+      <a href="#agents">Agents</a>
       <a href="#prompting">Prompting</a>
       <a href="#verification">Verification</a>
       <a href="#provenance">Provenance</a>
@@ -328,7 +348,7 @@ p+p{margin-top:16px}
       <a href="#workflow" class="btn btn-primary">Explore the workflow</a>
       <a href="#platforms" class="btn btn-outline">Choose a platform</a>
     </div>
-    <p class="hero-meta">Updated 17 August 2026 · Companion to <a href="https://tony-myers.github.io/AI-for-education/index.html">The AI-Powered Academic</a></p>
+    <p class="hero-meta">Updated 8 December 2026 · Companion to <a href="https://tony-myers.github.io/AI-for-education/index.html">The AI-Powered Academic</a></p>
   </div>
 </header>
 
@@ -389,7 +409,7 @@ p+p{margin-top:16px}
         <tr>
           <td class="col-stage">Data collection</td>
           <td class="col-role">Wording and bias checker</td>
-          <td class="col-avoid">Generating synthetic data</td>
+          <td class="col-avoid">Fabricating empirical observations (simulation is legitimate when labelled)</td>
         </tr>
         <tr>
           <td class="col-stage">Data analysis</td>
@@ -424,7 +444,7 @@ p+p{margin-top:16px}
     <!-- Sandboxed analysis -->
     <div class="card">
       <h3>Sandboxed analysis</h3>
-      <p>Use AI to draft deterministic R or Python code, not to calculate complex statistics inside a free-text chat window. A sandboxed environment runs the generated code in isolation, which protects the host system and makes the analysis reproducible. Julius AI provides one such sandbox, with model selection, a connected code environment, and R/Python support.</p>
+      <p>Use AI to draft deterministic R or Python code, not to calculate complex statistics inside a free-text chat window. A sandboxed environment runs the generated code in isolation, which can limit access to the host system. Reproducibility additionally requires retained code, data, dependencies, settings and execution records. Julius AI provides one such sandbox, with model selection, a connected code environment, and R/Python support.</p>
       <!-- Video: Julius demo -->
       <div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/XuGjVXW5Q5E" title="Julius AI sandboxed analysis demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -436,7 +456,7 @@ p+p{margin-top:16px}
     <!-- IPA Analysis Tool -->
     <div class="card">
       <h3>AI-assisted qualitative analysis</h3>
-      <p>Interpretative Phenomenological Analysis (IPA) and other qualitative frameworks can benefit from AI as an analytical companion — not a replacement for the researcher's interpretive labour. The tool below accepts a research question, researcher reflexive statement, and interview transcripts, then generates exploratory themes using DeepSeek. The reflexive statement is threaded through the analysis to surface the researcher's own biases and assumptions, maintaining the double hermeneutic that IPA demands.</p>
+      <p>Interpretative Phenomenological Analysis (IPA) and other qualitative frameworks can benefit from AI as an analytical companion — not a replacement for the researcher's interpretive labour. The tool below accepts a research question, researcher reflexive statement, and interview transcripts, then generates exploratory themes using DeepSeek. The reflexive statement is threaded through the analysis to surface the researcher's own biases and assumptions, supporting reflexive questioning without establishing fidelity to IPA or its double hermeneutic.</p>
       <!-- Video: IPA demo -->
       <div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/kFo53ZvBixk" title="IPA Analysis Tool demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -448,22 +468,167 @@ p+p{margin-top:16px}
     <!-- Focused notebooks -->
     <div class="card">
       <h3>Focused notebooks</h3>
-      <p>Source-grounded notebook systems are strongest when the source set is curated and narrow — typically 5 to 15 closely related sources addressing a defined question. Avoid dumping an entire field into one mega-notebook and treating the summary as synthesis. The model cannot perform systematic review methodology; it can help you navigate and interrogate a pre-selected corpus.</p>
-      <p style="margin-top:12px;font-size:14px;color:var(--ink-light)"><strong>Name change:</strong> Google renamed NotebookLM to <strong>Gemini Notebook</strong> in July 2026. The product now also offers a sandboxed cloud environment that can execute code for data analysis. Older material — including published articles and earlier versions of this guide — still uses the previous name.</p>
+      <p>Source-grounded notebook systems are strongest when the source set is curated and narrow — for example, 5 to 15 closely related sources as a practical starting point addressing a defined question. Avoid dumping an entire field into one mega-notebook and treating the summary as synthesis. The notebook summary alone does not establish a systematic review; it can help you navigate and interrogate a pre-selected corpus.</p>
+      <p style="margin-top:12px;font-size:14px;color:var(--ink-light)"><strong>Name change:</strong> Google renamed NotebookLM to <strong>Gemini Notebook</strong> in July 2026. The July announcement also describes sandboxed cloud code execution for data analysis, with access subject to plan and rollout availability. Older material — including published articles and earlier versions of this guide — still uses the previous name.</p>
       <a href="https://notebook.google.com/" class="card-link">Open Gemini Notebook</a>
     </div>
 
     <!-- Local manuscript review -->
     <div class="card">
-      <h3>Local manuscript review</h3>
-      <p>A locally-hosted review pipeline can provide confidential feedback on draft manuscripts without exposing unpublished work to cloud APIs. The example below runs on Apple Silicon using MLX with quantised open-weight models (Qwen 3.6, Gemma 4), providing structured methodological critique via a FastAPI web interface with separate Chat and Review modes. This solves the confidentiality problem — the manuscript never leaves the machine — but it does not solve the accountability problem. The researcher must still evaluate every critique the model produces.</p>
-      <p>Running multiple models against the same manuscript is instructive: each model tends to identify different genuine weaknesses while also introducing its own distinct factual errors. One model may correctly flag an inferential gap between large F-values and trivial adjusted R² differences; another may erroneously describe a flexible distribution method as "distribution-free." This pattern — broader critical coverage at the cost of model-specific errors — reinforces why multi-model comparison and researcher verification are both necessary.</p>
-      <!-- Video: Local reviewer demo -->
+      <h3>Local manuscript review: an evidence-anchored reviewer</h3>
+      <p>A locally hosted review pipeline can reduce external disclosure of draft manuscripts. The demonstration below shows an earlier version of an open-weight model workflow running on a Mac Studio, organised into three stages:</p>
+      <ol style="font-size:15px;color:var(--ink-light);padding-left:20px;margin-top:10px;line-height:1.65">
+        <li><strong>Prepare evidence</strong>: parse PDF, Word and data files, keeping typed evidence blocks.</li>
+        <li><strong>Check and critique</strong>: separate method from design, critique against a framework, and check the arithmetic.</li>
+        <li><strong>Report provenance</strong>: report each finding with the evidence that supports it.</li>
+      </ol>
+      <p style="margin-top:12px"><strong>Provenance by design:</strong> the demonstrated workflow links findings to manuscript evidence. Evidence labels indicate the basis of a criticism, not its validity. More recent development has explored multimodal page processing; reliable figure interpretation and context coverage remain evaluation questions. Capabilities depend on the model and configuration.</p>
+      <p>Local inference reduces external disclosure risks when storage, logs, network access and connected services are controlled. Comparing models or workflows can uncover additional valid criticisms but can also introduce misleading ones. Resolve disagreements against manuscript evidence, independent calculations and methodological expertise, not model consensus.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/apCqvRAFnJU" title="Qwen review: local evidence-anchored manuscript reviewer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-caption">Demo: the local reviewer at work (recorded October 2026).</p>
       <div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/heqV_bWjDkU" title="Local LLM manuscript reviewer demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
       </div>
-      <p class="video-caption">Demo: Local LLM manuscript reviewer with model switching (Qwen 3.6 35B, Gemma 4 26B).</p>
+      <p class="video-caption">Earlier demo: local reviewer with model switching (Qwen 3.6 35B, Gemma 4 26B).</p>
+      <a href="https://github.com/Tony-Myers/academic-manuscript-reviewer" class="card-link">Public version on GitHub</a>
     </div>
+
+    <!-- Local research digest -->
+    <div class="card">
+      <h3>A local research digest</h3>
+      <p>A local model can keep watch on a defined research area: <strong>find</strong> new papers, <strong>rank</strong> them for relevance with links to the source, and leave you to <strong>check</strong> them by reading and appraising the methods yourself. This saves search time; it does not save reading time.</p>
+      <p style="margin-top:12px"><strong>Relevance ranking is not a quality appraisal.</strong> A highly ranked paper is one the model judged to be on-topic, not one it judged to be sound.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Agents ═══ -->
+<section id="agents">
+  <div class="container">
+    <p class="section-label">Agentic workflows</p>
+    <h2>From prompting to delegating</h2>
+    <p>Chat-based prompting remains useful, but a growing share of AI work is now <em>delegated</em>: an agent is given a goal, access to files and tools, and permission to take several steps before reporting back. Examples include Claude Code and Claude's desktop agent, OpenAI's Codex and dots, and open-source agents such as OpenClaw. The researcher's role shifts from collaborating on each turn to <strong>managing</strong> the work: setting the objective, the boundaries and the checks.</p>
+
+    <div class="compare-grid">
+      <div class="compare-col chat">
+        <h4>Chat</h4>
+        <ul>
+          <li>Typically directed through successive interactions.</li>
+          <li>Frequent opportunities to review intermediate outputs.</li>
+          <li>Errors can affect text, code, files or analyses.</li>
+        </ul>
+      </div>
+      <div class="compare-col agent">
+        <h4>Agent</h4>
+        <ul>
+          <li>You delegate an objective and permit multiple steps.</li>
+          <li>You check at agreed checkpoints and at the end.</li>
+          <li>Errors can propagate through an extended workflow before detection.</li>
+        </ul>
+      </div>
+    </div>
+    <p>These are points on a continuum of autonomy, permissions and oversight, not mutually exclusive categories.</p>
+
+    <div class="card">
+      <h3>Delegating a research task</h3>
+      <p>The recording below shows a research task delegated to an agent in the Claude desktop app, which reads files, writes code, runs it and produces outputs with limited intervention.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/dOr78aLoCWE" title="Delegating a research task to an AI agent" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-caption">Demo: delegating a research task to an agent (recorded October 2026).</p>
+    </div>
+
+    <div class="card">
+      <h3>An impressive app still needs an expert in the loop</h3>
+      <p>Agents can rapidly produce convincing research software. For an exercise substrate-kinetics simulator, for example, scientific validation would include checking equation coefficients against primary sources, conservation of substrates, continuity at branch boundaries and the assumptions behind energy equivalents.</p>
+      <p>A functioning interface establishes neither the correctness of the underlying equations nor the validity of the scientific model. <strong>Be the human in the loop.</strong></p>
+    </div>
+
+    <h3 style="margin-top:36px">The anatomy of an agent brief</h3>
+    <p>A chat prompt describes an answer. An agent brief describes a <em>job</em>: what done looks like, what the agent may touch, and how you will know it did the work properly.</p>
+    <div class="brief-grid">
+      <div class="brief-item"><strong>Goal</strong><span>What "done" looks like.</span></div>
+      <div class="brief-item"><strong>Inputs</strong><span>The exact files, folders and sources.</span></div>
+      <div class="brief-item"><strong>Boundaries</strong><span>What it may read, write, run and send.</span></div>
+      <div class="brief-item"><strong>Method</strong><span>The rules it must follow, e.g. your analysis plan.</span></div>
+      <div class="brief-item"><strong>Checkpoints</strong><span>When to stop and ask.</span></div>
+      <div class="brief-item"><strong>Outputs</strong><span>Where results go, and in what form.</span></div>
+      <div class="brief-item"><strong>Provenance</strong><span>A log of every decision; scripts, not just results.</span></div>
+      <div class="brief-item"><strong>Verification</strong><span>Checks it must run before reporting.</span></div>
+    </div>
+
+    <div class="example-box">
+      <h4>Worked example: cleaning crossover-trial data</h4>
+      <p>The scenario: a randomised, double-blind, placebo-controlled crossover trial of nitrate-rich beetroot juice and 10 km cycling time-trial performance in 12 trained cyclists.</p>
+      <div class="code-block" style="margin-bottom:0"><button class="copy-btn" onclick="copyBlock(this)">Copy</button><span class="code-comment"># Agent brief: cleaning the time-trial data</span>
+
+<span class="code-key">Goal:</span>
+Clean the crossover-trial data and produce a summary table.
+
+<span class="code-key">Inputs:</span>
+24 files (12 cyclists × 2 conditions) in <span class="code-placeholder">[raw_data/]</span>
+and the data dictionary <span class="code-placeholder">[data_dictionary.csv]</span>.
+
+<span class="code-key">Boundaries:</span>
+Treat raw files as read-only. Write only to <span class="code-placeholder">[outputs/]</span>.
+Work offline. Preserve blinding: do not decode condition labels.
+
+<span class="code-key">Method:</span>
+Derive completion time and mean power, following
+<span class="code-placeholder">[analysis_plan.md]</span>. Do not deviate from the plan.
+
+<span class="code-key">Checkpoints:</span>
+Before running anything, show me your plan and wait for approval.
+Stop and ask if any file has more than 5% missing samples or an
+unknown participant code.
+
+<span class="code-key">Outputs:</span>
+An R script, a cleaned CSV and a summary table.
+
+<span class="code-key">Provenance:</span>
+Keep a log of every decision, exclusion and assumption.
+
+<span class="code-key">Verification:</span>
+Re-run the script from a clean session and confirm it reproduces
+the outputs. Check participant and file counts against the
+recruitment log. Report anything that does not reconcile.</div>
+    </div>
+
+    <h3 style="margin-top:36px">Guardrails for working with agents</h3>
+    <table class="safety-table">
+      <tr><td class="do">Plan first</td><td>Ask for a plan and approve it before anything runs.</td></tr>
+      <tr><td class="do">Least privilege</td><td>Use approved tools and data access. Protect participant confidentiality and blinding. Give read-only access wherever possible.</td></tr>
+      <tr><td class="do">Human approval</td><td>Require explicit approval for irreversible or outward-facing steps: sending, deleting, submitting, uploading.</td></tr>
+      <tr><td class="do">Standing rules</td><td>Put standing instructions in a project file (e.g. <code>CLAUDE.md</code> or <code>AGENTS.md</code>): conventions, folder rules and a never-do list.</td></tr>
+      <tr><td class="do">Reproducible</td><td>The scripts and logs should let you, or a reviewer, repeat the work <em>without</em> the agent.</td></tr>
+      <tr><td class="do-not">Untrusted input</td><td>Treat everything the agent reads as untrusted. Text in web pages, PDFs and emails can contain instructions an agent may follow (prompt injection).</td></tr>
+    </table>
+    <div class="warning-box"><strong>Instructions are not access controls.</strong> Enforce read-only inputs, restricted network access and tool permissions technically. Project instructions alone cannot guarantee confidentiality, data integrity or blinding. A cloud agent is not an offline environment merely because its prompt says so.</div>
+    <p style="font-size:14px;color:var(--ink-light)">Require documented validation and appropriate oversight for agent runs that modify research data or submit outputs; the level of supervision should match the task and its risks.</p>
+
+    <div class="card">
+      <h3>Agents that build research software</h3>
+      <p>Coding agents can write, run and debug code across many files. The same rules apply: review the specification, the model choices and the interpretation before any output enters a protocol or manuscript. For example, an agent could write a Bayesian power analysis in R, run it, check convergence diagnostics and produce a summary table, but the researcher must still review the model specification and the priors.</p>
+      <div class="video-embed" style="margin-top:16px">
+        <iframe src="https://www.youtube-nocookie.com/embed/UmVRXxABh4k" title="Claude Code: SecurXamine agentic demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-caption">Demo: Claude Code building SecurXamine, an agentic coding workflow with human review gates.</p>
+      <div class="video-embed" style="margin-top:16px">
+        <iframe src="https://www.youtube-nocookie.com/embed/JI7VMckliI0" title="Codex: Bayesian 3D visualisation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-caption">Demo: OpenAI Codex generating a Bayesian 3D visualisation as an agentic task.</p>
+    </div>
+
+    <h3 style="margin-top:36px">Ongoing agents: beyond one-off tasks</h3>
+    <p>Some agents now run continuously rather than finishing a single job. Potential research uses include:</p>
+    <div class="tier-row">
+      <div class="answer-tier"><h4>Literature watch</h4><p>Monitor new papers and produce a linked digest.</p></div>
+      <div class="answer-tier"><h4>Living analyses</h4><p>Update analyses as approved data arrive, and flag changes for review.</p></div>
+      <div class="answer-tier"><h4>Project coordination</h4><p>Track tasks, deadlines and decisions that need human input.</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--ink-light)"><strong>Approved access, explicit boundaries, human verification.</strong> OpenAI's dots are one commercial example; access varies by plan and region. These are potential workflows, not validated research methods.</p>
   </div>
 </section>
 
@@ -473,13 +638,14 @@ p+p{margin-top:16px}
     <p class="section-label">Architecture-driven prompting</p>
     <h2>Prompting is context design</h2>
     <p>Transformer-based systems generate likely continuations from the context window. That makes prompting a methodological act: you are constraining the probability distribution, not asking an oracle.</p>
+    <p><strong>What has changed:</strong> frontier models are now much better at inferring what you mean, so elaborate "prompt engineering" matters less than it did. What still matters is supplying the right evidence, stating constraints, and asking for verification. Prompting skill is still useful, and the same skills underpin a good <a href="#agents">agent brief</a>.</p>
 
-    <div class="audience-note">The sampling parameters below are relevant to researchers using API access or local models. If you are using a standard chat interface (ChatGPT, Claude, Gemini), the platform manages these settings and you can skip to the prompt framework.</div>
+    <div class="audience-note">The sampling parameters below are relevant to researchers using API access or local models. If you are using a standard chat interface (ChatGPT, Claude, Gemini), the platform manages these settings and you can skip to the prompt framework. Some reasoning models restrict or ignore these settings; check the provider's documentation.</div>
 
     <div class="param-grid">
       <div class="param">
         <h4>temperature</h4>
-        <p>Lower values (0.0–0.3) for factual consistency and reproducible outputs. Higher values (0.7–1.0) for divergent idea generation.</p>
+        <p>Lower values generally reduce sampling variability; higher values may increase diversity. Neither guarantees factual accuracy or reproducibility. Appropriate settings depend on the model and task.</p>
       </div>
       <div class="param">
         <h4>top_p</h4>
@@ -490,26 +656,36 @@ p+p{margin-top:16px}
         <p>Hard-cuts the candidate token pool to a fixed size. A value of 40 means only the 40 most probable next tokens are considered.</p>
       </div>
     </div>
-    <p class="param-note">These parameters interact. Setting temperature to 0 makes top-p and top-k irrelevant (greedy decoding). In practice, adjust temperature first and leave the others at defaults unless you have a specific reason to constrain further. Most chat platforms do not expose these controls.</p>
+    <p class="param-note">These parameters interact. Where temperature zero selects greedy decoding, sampling filters may be irrelevant; implementation details vary and exact repeatability is not guaranteed. In practice, adjust temperature first and leave the others at defaults unless you have a specific reason to constrain further. Most chat platforms do not expose these controls.</p>
 
     <h3>The 7-part research prompt</h3>
-    <p>This framework structures prompts so that the model receives enough context to generate useful output while the constraints prevent the most common failure modes: hallucinated citations, overclaiming, and unsupported causal language.</p>
+    <p>This framework structures prompts so that the model receives enough context to generate useful output while the constraints are intended to reduce common failure modes: hallucinated citations, overclaiming, and unsupported causal language. Not every part is equally important: <strong>task, evidence and verification are essential</strong>; perspective is optional.</p>
 
-    <div class="prompt-steps">
-      <div class="prompt-step"><div class="prompt-num">1</div><div><strong>Role</strong> — <span>define the expert lens the model should adopt.</span></div></div>
-      <div class="prompt-step"><div class="prompt-num">2</div><div><strong>Task</strong> — <span>specify the action: evaluate, draft, compare, extract.</span></div></div>
-      <div class="prompt-step"><div class="prompt-num">3</div><div><strong>Context</strong> — <span>state the study design, purpose, and stage of work.</span></div></div>
-      <div class="prompt-step"><div class="prompt-num">4</div><div><strong>Evidence</strong> — <span>supply the data, text, or output to work with.</span></div></div>
-      <div class="prompt-step"><div class="prompt-num">5</div><div><strong>Constraints</strong> — <span>forbid unsupported claims, invented citations, speculation.</span></div></div>
-      <div class="prompt-step"><div class="prompt-num">6</div><div><strong>Format</strong> — <span>require tables, code blocks, headings, or structured output.</span></div></div>
-      <div class="prompt-step"><div class="prompt-num">7</div><div><strong>Verification</strong> — <span>ask the model to identify unsupported claims, missing assumptions, counter-evidence, plausible alternative explanations, false precision, and the checks required before the conclusion can be accepted.</span></div></div>
+    <table class="align-table cols-even">
+      <thead><tr><th>Element</th><th>Importance</th><th>Physiology example</th></tr></thead>
+      <tbody>
+        <tr><td class="col-stage" data-label="Element">1 · Perspective</td><td data-label="Importance">Optional</td><td data-label="Example">Review from an exercise-physiology methods perspective</td></tr>
+        <tr><td class="col-stage" data-label="Element">2 · Task</td><td class="col-role" data-label="Importance">Essential</td><td data-label="Example">Identify overinterpretations of time-trial results</td></tr>
+        <tr><td class="col-stage" data-label="Element">3 · Context</td><td data-label="Importance">High</td><td data-label="Example">A beetroot-juice crossover trial being prepared for submission</td></tr>
+        <tr><td class="col-stage" data-label="Element">4 · Evidence</td><td class="col-role" data-label="Importance">Essential</td><td data-label="Example">The Methods, Results and data dictionary</td></tr>
+        <tr><td class="col-stage" data-label="Element">5 · Constraints</td><td data-label="Importance">High</td><td data-label="Example">Use only the supplied material; write "not reported" where information is missing</td></tr>
+        <tr><td class="col-stage" data-label="Element">6 · Format</td><td data-label="Importance">Optional or essential</td><td data-label="Example">A table: issue, why it matters, suggested revision</td></tr>
+        <tr><td class="col-stage" data-label="Element">7 · Verification</td><td class="col-role" data-label="Importance">Essential</td><td data-label="Example">What to confirm against the raw data or protocol</td></tr>
+      </tbody>
+      <caption>Asking for a disciplinary perspective can help, but it does not give the model genuine expertise. The former "Role" step is now "Perspective" for that reason.</caption>
+    </table>
+
+    <div class="disclosure">
+      <strong>The seven parts in one prompt</strong>
+      Act as a critical methodological adviser in exercise physiology. Identify unsupported claims and missing assumptions in a beetroot-juice crossover trial with 12 trained cyclists. Use the Methods and Results pasted below. Do not draw on outside literature, and write "not reported" where information is missing. Present the output as a table: issue, why it matters, suggested revision. State what to check in the data or protocol.
     </div>
+    <p style="font-size:14px;color:var(--ink-light)">A practical checklist, not a guarantee of accuracy: the output still needs independent checking. The verification step can be widened further, as below.</p>
 
     <div class="audience-note" style="margin-top:20px">The verification step has been widened. Asking only "what further checks are needed?" tests the model's knowledge. Asking it to surface counter-evidence, rival explanations, and points of premature closure tests the <em>structure of its reasoning</em> — a distinct failure mode described in the <a href="#reasoning-failures">Verification section</a> below.</div>
 
     <div class="code-block" id="prompt-template"><button class="copy-btn" onclick="copyBlock(this)">Copy</button><span class="code-comment"># Research critique prompt — paste into any capable model</span>
 
-<span class="code-key">Role:</span>
+<span class="code-key">Perspective:</span>
 Act as a critical methodological adviser.
 
 <span class="code-key">Task:</span>
@@ -536,7 +712,7 @@ Claim | Support status | Evidence | Concern | Required check |
 Conservative revision.
 
 <span class="code-key">Verification:</span>
-Flag overclaiming, causal language without experimental design,
+Flag overclaiming, causal claims not justified by the design, identification strategy, methods or assumptions,
 missing uncertainty, mismatches between evidence and conclusion,
 and any claim that needs independent database or code verification.
 
@@ -545,9 +721,9 @@ conclusion, state:
 - Counter-evidence: what in the supplied material argues
   against this conclusion?
 - Alternative explanations: what rival account fits the same
-  evidence, and why is it weaker?
-- Premature closure: at what point did you commit to this
-  conclusion, and what had you not yet examined?
+  evidence, and what evidence distinguishes the accounts, if any?
+- Premature closure: what relevant evidence or alternatives remain
+  insufficiently examined?
 - False precision: which figures, ranges, or qualifiers are
   more exact than the evidence supports?
 - Unsupported attribution: which claims are attributed to a
@@ -558,7 +734,7 @@ conclusion, state:
     <!-- Worked example -->
     <div class="example-box">
       <h4>Worked example — what good output looks like</h4>
-      <p>Suppose you paste a draft results paragraph that reads: <em>"Sprint training significantly improved VO<sub>2</sub>max (p = 0.03), demonstrating that high-intensity intervals are superior to steady-state training for aerobic adaptation."</em></p>
+      <p>Suppose p = 0.03 refers only to a within-group pre-to-post test, and you paste a draft results paragraph that reads: <em>"Sprint training significantly improved VO<sub>2</sub>max (p = 0.03), demonstrating that high-intensity intervals are superior to steady-state training for aerobic adaptation."</em></p>
       <p style="margin-top:12px">A well-configured model should return something like this:</p>
       <table class="safety-table" style="margin-top:12px;font-size:14px">
         <tr>
@@ -567,7 +743,7 @@ conclusion, state:
         </tr>
         <tr>
           <td style="font-weight:600">Support status</td>
-          <td>Partially supported</td>
+          <td>Not established by the supplied evidence</td>
         </tr>
         <tr>
           <td style="font-weight:600">Evidence</td>
@@ -575,7 +751,7 @@ conclusion, state:
         </tr>
         <tr>
           <td style="font-weight:600">Concern</td>
-          <td>"Superior" implies a between-group comparison, but only a within-group p-value is supplied. No effect size, no confidence interval, no comparison condition reported. "Significantly" conflates statistical and practical significance.</td>
+          <td>"Superior" implies a between-group comparison, but only a within-group p-value is supplied. No effect size, no confidence interval, no comparison condition reported. Statistical significance alone does not establish practical importance.</td>
         </tr>
         <tr>
           <td style="font-weight:600">Required check</td>
@@ -588,6 +764,51 @@ conclusion, state:
       </table>
       <p style="margin-top:14px;font-size:14px;color:var(--ink-light)">The model catches the overclaiming, flags the missing effect size, and distinguishes within-group from between-group evidence. This is the kind of output the 7-part prompt is designed to elicit. If the model instead validates the original claim, the prompt constraints need tightening or the model is not suitable for this task.</p>
     </div>
+
+    <h3 style="margin-top:36px">Research collaborator or confirmation-bias amplifier?</h3>
+    <p>An AI that consistently agrees with you can reinforce a mistaken conclusion: <em>your claim → AI agrees → your claim feels stronger</em>, without the claim ever being tested against evidence.</p>
+    <ul style="font-size:15px;color:var(--ink-light);padding-left:20px;margin:12px 0 16px;line-height:1.7">
+      <li>Models can exhibit <strong>sycophancy</strong>: favouring agreement over accuracy (Sharma et al., 2023; <a href="https://arxiv.org/abs/2310.13548">study</a>).</li>
+      <li>Researchers bring their own confirmation bias to the exchange.</li>
+      <li>Better prompts can help; they cannot guarantee independence.</li>
+      <li><strong>Independent verification remains essential.</strong></li>
+    </ul>
+    <p style="font-weight:600">When did you last ask an AI whether you were wrong, rather than to support your position?</p>
+
+    <div class="code-block"><button class="copy-btn" onclick="copyBlock(this)">Copy</button><span class="code-comment"># Prompt for an epistemically independent collaborator</span>
+
+<span class="code-key">Objective:</span>
+Act as an epistemically independent research collaborator.
+Your aim is to improve the accuracy, rigour and defensibility of
+the research, rather than to agree with me or to produce a
+preferred conclusion. Treat my claims, assumptions and
+interpretations as propositions to evaluate, not positions to
+defend.
+
+<span class="code-key">Test the argument:</span>
+1. Identify explicit and implicit assumptions.
+2. Assess whether the evidence supports the conclusion.
+3. Identify relevant counter-evidence and plausible alternative
+   explanations.
+4. Distinguish established facts, reasonable interpretations
+   and speculation.
+
+<span class="code-key">Calibrate the conclusion:</span>
+5. Identify methodological and inferential limitations.
+6. Explain what additional evidence would strengthen, weaken or
+   overturn the conclusion.
+7. Express uncertainty where the evidence is insufficient.
+Apply the same evidential standards whether a conclusion
+supports or contradicts my position.
+
+<span class="code-key">Safeguards:</span>
+Do not manufacture criticisms simply to appear critical. Justify
+agreement and disagreement with evidence and reasoning. Never
+invent references, quotations, data or empirical findings.
+Explicitly identify claims that require independent verification.
+
+<span class="code-placeholder">[Paste your claim, argument or draft here.]</span></div>
+    <p style="font-size:14px;color:var(--ink-light)"><strong>A prompt sets expectations. It does not validate the answer.</strong> Where feasible, obtain an initial assessment of the evidence in a fresh context before revealing your preferred interpretation. Then compare the assessments and adjudicate differences independently. This is a safeguard, not a validated cure for sycophancy.</p>
   </div>
 </section>
 
@@ -600,13 +821,14 @@ conclusion, state:
 
     <div class="card" style="margin-bottom:28px">
       <h3>Why hallucination is structural, not accidental</h3>
-      <p>If a generative large language model cannot perfectly classify a fact, it is mathematically prone to hallucinate it. Hallucinations are not broken code — they are a natural consequence of the model doing exactly what it was trained to do: make the best statistical guess possible based on its training distribution (Kalai et al., 2025). This means hallucination cannot be fully eliminated through prompt engineering alone; it must be managed through verification workflows, source checking, and multi-model comparison.</p>
+      <p><strong>Myth:</strong> "Hallucinations are a bug that the next model will fix."</p>
+      <p>When a model cannot distinguish truth from error, training and evaluation can reward a plausible guess over an admission of uncertainty (Kalai et al., 2025). Hallucinations are therefore not broken code; they follow from what the model is trained and scored to do. Better training, tools and uncertainty handling can reduce errors, but fluent output still needs verification. Hallucination cannot be removed through prompting alone; it must be managed through verification workflows, source checking and comparison. <strong>Verification is part of the method, not an optional extra.</strong></p>
     </div>
 
     <!-- Reasoning-level hallucination -->
     <div class="card" id="reasoning-failures" style="margin-bottom:28px">
       <h3>Hallucination is not only a false fact — it can be false reasoning</h3>
-      <p>Checking every citation and every number will not catch the second failure mode. A model can supply accurate facts and still assemble them into an argument that does not hold. Galitsky (2026) treats this as a <em>discourse-structural</em> problem: chains of reasoning can be fluent, well organised and persuasive while being structurally unsupported. As that paper puts it, discourse analysis "does not replace factual verification, but it helps expose reasoning paths that are structurally unsupported even when they are fluent and persuasive."</p>
+      <p>Checking every citation and every number will not catch the second failure mode. A model can supply accurate facts and still assemble them into an argument that does not hold. Galitsky (2026) treats this as a <em>discourse-structural</em> problem: chains of reasoning can be fluent, well organised and persuasive while being structurally unsupported. Its empirical evidence relies largely on synthetic reasoning traces and generated rationales; the checks below are practical heuristics, not a validated general-purpose detector.</p>
       <p style="margin-top:12px">This matters for research because a reviewer, supervisor or reader tends to read confidence as competence. The six checks below are the practical consequence: they should be asked of AI-generated reasoning as routinely as citations are checked.</p>
 
       <table class="align-table cols-even" style="margin-top:20px">
@@ -622,12 +844,12 @@ conclusion, state:
           <tr>
             <td class="col-stage" data-label="Reasoning failure">Missing alternative explanations</td>
             <td data-label="What it looks like">One hypothesis is developed in detail while rival accounts that fit the same evidence are never stated.</td>
-            <td class="col-role" data-label="What to ask the model">"Give the two strongest competing explanations and say why each is weaker."</td>
+            <td class="col-role" data-label="What to ask the model">"Identify plausible competing explanations and evidence that distinguishes them, if any."</td>
           </tr>
           <tr>
             <td class="col-stage" data-label="Reasoning failure">Premature closure</td>
             <td data-label="What it looks like">The conclusion is fixed early, and the remaining steps defend it rather than test it.</td>
-            <td class="col-role" data-label="What to ask the model">"At which point did you commit to this conclusion, and what had you not yet examined?"</td>
+            <td class="col-role" data-label="What to ask the model">"Which relevant evidence or alternatives remain insufficiently examined?"</td>
           </tr>
           <tr>
             <td class="col-stage" data-label="Reasoning failure">False precision</td>
@@ -664,8 +886,8 @@ For each substantive conclusion, report:
 1. Counter-evidence present in the text that was not addressed.
 2. The strongest alternative explanation, and whether it was
    considered.
-3. Whether the conclusion was reached before the evidence was
-   fully reviewed, and where.
+3. Which relevant evidence or alternatives are missing from the
+   stated argument.
 4. Any figure, range, or qualifier stated more precisely than
    the evidence supports.
 5. Any claim attributed to a source that the source does not
@@ -696,6 +918,28 @@ fill a row.</div>
         <p>Extrapolates broader implications beyond the evidence. High uncertainty. Useful for hypothesis generation, not for claims.</p>
         <p class="tier-q">Ask: "What facts would count against this?"</p>
       </div>
+    </div>
+
+    <h3>Testing whether an answer is stable</h3>
+    <table class="align-table cols-even">
+      <thead><tr><th>Practical check</th><th>Name</th><th>What it can reveal</th></tr></thead>
+      <tbody>
+        <tr><td class="col-stage" data-label="Check">Repeat the run</td><td data-label="Name">Repeated prompting</td><td data-label="Reveals">Whether the answer is stable across runs</td></tr>
+        <tr><td class="col-stage" data-label="Check">Vary the wording</td><td data-label="Name">Prompt variation</td><td data-label="Reveals">Whether the answer depends on how the question is asked</td></tr>
+        <tr><td class="col-stage" data-label="Check">Compare models</td><td data-label="Name">Multi-model comparison</td><td data-label="Reveals">Where different models diverge</td></tr>
+        <tr><td class="col-stage" data-label="Check">Remove an input</td><td data-label="Name">Input ablation</td><td data-label="Reveals">Whether the conclusion changes when particular information is removed</td></tr>
+        <tr><td class="col-stage" data-label="Check">Ask what is uncertain</td><td data-label="Name">Alternative interpretations</td><td data-label="Reveals">Differences between conservative and speculative readings (not calibrated statistical uncertainty)</td></tr>
+      </tbody>
+    </table>
+    <div class="warning-box">
+      <strong>Stability is not correctness.</strong> When three cloud models agree it feels like triangulation. It is not. Models may share training sources, conventions and systematic biases; their errors need not be independent. Treat agreement as a prompt to verify, not as verification.
+    </div>
+
+    <div class="card" style="margin-bottom:28px">
+      <h3>Long context is not complete coverage</h3>
+      <p><strong>Progress:</strong> some newer models show improved retrieval under specific conditions compared with earlier positional-bias findings (Liu et al., 2024). In one study, Gemini 2.5 Flash showed no middle-position disadvantage on simple fact-retrieval tasks, even near its context limit (McKinnon, 2025).</p>
+      <p><strong>Limits:</strong> Du et al. (2025) found that performance on several tasks declined with longer inputs even when relevant information was retrieved correctly. Retrieval is not equivalent to reasoning or comprehensive synthesis.</p>
+      <p><strong>Research practice:</strong> check that the important evidence, and the conflicting findings, actually informed the answer. Finding a fact is not the same as synthesising a literature.</p>
     </div>
 
     <h3>The VALID-AI checklist</h3>
@@ -788,9 +1032,9 @@ fill a row.</div>
 
     <div class="card" style="margin-bottom:28px">
       <h3>What Anthropic has announced</h3>
-      <p>Anthropic has stated that Claude models will generate text carrying an invisible statistical watermark, intended to help estimate whether Claude was involved in producing a passage. The technique works by using a cryptographic key, combined with the preceding context, to steer the model's choices among words that are broadly interchangeable — so the pattern is detectable with the key but imperceptible to a reader. Anthropic states that the watermark adds no hidden characters and encodes nothing about the user, organisation, or conversation. It is being introduced globally in connection with EU AI Act transparency obligations.</p>
-      <p style="margin-top:12px"><strong>The stated limits matter as much as the mechanism.</strong> Anthropic notes that the signal is weak or absent in short passages, in highly factual text where accuracy leaves little room for word choice, and in heavily edited text. Light editing preserves the watermark; a thorough rewrite removes it. Absence of a watermark is therefore not evidence that a passage was human-written.</p>
-      <p style="margin-top:12px;font-size:14px;color:var(--ink-light)">Details of this rollout were still developing at the time of writing (August 2026). Check the primary sources below before relying on any specific claim about coverage or detection accuracy.</p>
+      <p>Anthropic reports that supported Claude models generate text carrying an invisible statistical watermark, intended to help estimate whether Claude was involved in producing a passage. The technique works by using a cryptographic key, combined with the preceding context, to steer the model's choices among words that are broadly interchangeable — so the pattern is detectable with the key but imperceptible to a reader. Anthropic states that the watermark adds no hidden characters and encodes nothing about the user, organisation, or conversation. It is being introduced globally in connection with EU AI Act transparency obligations.</p>
+      <p style="margin-top:12px"><strong>The stated limits matter as much as the mechanism.</strong> Anthropic notes that the signal is weak or absent in short passages, in highly factual text where accuracy leaves little room for word choice, and in heavily edited text. Editing may weaken or remove the signal; detection depends on the passage and method. Absence of a watermark is therefore not evidence that a passage was human-written.</p>
+      <p style="margin-top:12px;font-size:14px;color:var(--ink-light)">Checked 8 December 2026: Anthropic’s support guidance describes marking for supported models across its products worldwide, with platform and output-type exceptions. Detection is in private preview for eligible organisations, rather than generally available. Check the current model coverage and detector documentation before relying on a result.</p>
       <a href="https://www.anthropic.com/news/claude-text-watermark" class="card-link">Anthropic: how Claude's text watermark works</a>
     </div>
 
@@ -833,7 +1077,7 @@ fill a row.</div>
       <tbody>
         <tr>
           <td class="col-stage" data-label="Context">Claude hosted text</td>
-          <td data-label="Current position / likely direction">Anthropic is moving towards invisible text watermarking</td>
+          <td data-label="Current position / likely direction">Anthropic reports invisible text watermarking in supported models</td>
           <td class="col-role" data-label="Research implication">Treat as provenance, not truth</td>
         </tr>
         <tr>
@@ -843,7 +1087,7 @@ fill a row.</div>
         </tr>
         <tr>
           <td class="col-stage" data-label="Context">ChatGPT text</td>
-          <td data-label="Current position / likely direction">OpenAI has researched text watermarking but has publicly noted robustness and fairness concerns</td>
+          <td data-label="Current position / likely direction">OpenAI reports textGrain watermarking for eligible ChatGPT and Codex text in the EU from 2 December 2026; eligible API models offer opt-in marking. Text detector access is restricted.</td>
           <td class="col-avoid" data-label="Research implication">Do not assume reliable text detection</td>
         </tr>
         <tr>
@@ -861,7 +1105,7 @@ fill a row.</div>
 
     <div class="card" style="margin-top:28px">
       <h4>What this means for research practice</h4>
-      <p><strong>Do not use watermark detection as a misconduct test.</strong> A negative result is uninformative: the text may have come from an unwatermarked model, a local model, or an edited watermarked draft. A positive result establishes probable AI involvement, which is not itself a finding of wrongdoing — legitimate, disclosed AI assistance would also be watermarked.</p>
+      <p><strong>Do not use watermark detection as a misconduct test.</strong> A negative result cannot establish human authorship: the text may have come from an unwatermarked model, a local model, or an edited watermarked draft. A positive result provides probabilistic evidence of involvement by a supported model, subject to the detector’s false-positive rate and validation conditions; it is not itself a finding of wrongdoing — legitimate, disclosed AI assistance may also be watermarked.</p>
       <p style="margin-top:12px"><strong>Disclosure remains the mechanism that carries the weight.</strong> Provenance signals may corroborate a disclosure statement, but they cannot substitute for one. The disclosure templates in the <a href="#ethics">authorship section</a> remain the operative practice.</p>
       <p style="margin-top:12px"><strong>Provenance and verification are separate obligations.</strong> Knowing that Claude wrote a paragraph tells you nothing about whether its statistical interpretation is right. The checks in the <a href="#verification">verification section</a> apply identically to watermarked and unwatermarked text.</p>
       <a href="https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content" class="card-link">EU Code of Practice on marking and labelling AI-generated content</a>
@@ -885,7 +1129,7 @@ fill a row.</div>
       <div class="tier tier-campus">
         <span class="tier-badge">Campus enterprise AI</span>
         <h4>ChatGPT Edu, Microsoft 365 Copilot Chat, Gemini for Workspace, Claude for Work</h4>
-        <p>Stronger contractual controls, typically with no-training clauses and regional data residency. However, local policy decides what data classifications are permitted. Check your institution's AI acceptable use policy and the specific enterprise agreement before uploading anything beyond public data.</p>
+        <p>Stronger contractual controls, often including exclusion from model training. Data residency and retention options depend on product, plan, region and configuration. However, local policy decides what data classifications are permitted. Check your institution's AI acceptable use policy and the specific enterprise agreement before uploading anything beyond public data.</p>
       </div>
       <div class="tier tier-cloud">
         <span class="tier-badge">Managed secure cloud</span>
@@ -895,7 +1139,7 @@ fill a row.</div>
       <div class="tier tier-local">
         <span class="tier-badge">Local or self-hosted AI</span>
         <h4>Ollama, LM Studio, Open WebUI, AnythingLLM, Jan, GPT4All</h4>
-        <p>Run models on your own hardware. Nothing leaves the machine. This maximises confidentiality but does not maximise accuracy — local models are typically smaller and less capable than frontier cloud models. Best for peer-review assistance, manuscript critique, and code generation where the researcher can verify every output.</p>
+        <p>Run models on your own hardware. With network and storage controls, this can reduce external disclosure risks but does not maximise accuracy — local models are typically smaller and less capable than frontier cloud models. Best for peer-review assistance, manuscript critique, and code generation where the researcher can verify every output.</p>
       </div>
     </div>
 
@@ -922,7 +1166,7 @@ fill a row.</div>
   <div class="container">
     <p class="section-label">Current platform guide</p>
     <h2>Tools worth knowing in 2026</h2>
-    <p>These are not endorsements. They are a researcher's map: what each platform is good for, what to check, and when to consider alternatives. All links and descriptions were checked in May 2026, but product details, model access, pricing, data retention and privacy settings change frequently. Check current provider documentation before using any tool with non-public research data.</p>
+    <p>These are not endorsements. They are a researcher's map: what each platform is good for, what to check, and when to consider alternatives. Selected descriptions were checked in December 2026; product details, model access, pricing, data retention and privacy settings change frequently. Check current provider documentation before using any tool with non-public research data.</p>
 
     <div class="tab-bar" role="tablist">
       <button class="tab-btn active" onclick="switchTab(event,'all')" role="tab">All</button>
@@ -960,7 +1204,7 @@ fill a row.</div>
         <div class="platform" data-tags="secure">
           <div class="platform-type">Cloud · Enterprise</div>
           <h4>Microsoft 365 Copilot Chat</h4>
-          <p>Grounded in your Microsoft 365 data (SharePoint, Teams, email). Useful for institutional knowledge retrieval. Commercial data protection means prompts and responses are not used for training.</p>
+          <p>Microsoft now calls this Microsoft Copilot Chat. Its standard chat is web-grounded; organisational content access depends on supplied files, the host application, agents and licensing. Enterprise data protection excludes prompts and responses from foundation-model training, subject to the applicable service terms.</p>
           <div class="platform-tags"><span class="platform-tag secure">Secure tiers available</span></div>
         </div>
 
@@ -981,14 +1225,14 @@ fill a row.</div>
         <div class="platform" data-tags="literature">
           <div class="platform-type">Literature · Screening</div>
           <h4>Rayyan</h4>
-          <p>Systematic review management with AI-assisted screening. Supports blind review, conflict resolution, and PRISMA-compatible export. Free for individual researchers.</p>
+          <p>Systematic review management with AI-assisted screening. Supports blind review, conflict resolution, and PRISMA-compatible export. A free tier supports basic review work; advanced features, reporting and mobile access have plan-dependent limits.</p>
           <div class="platform-tags"><span class="platform-tag literature">Literature</span></div>
         </div>
 
         <div class="platform" data-tags="literature">
           <div class="platform-type">Literature · Notebooks</div>
           <h4>Gemini Notebook (Google)</h4>
-          <p>Source-grounded chat over uploaded documents; renamed from NotebookLM in July 2026. Best with 5–15 curated sources on a focused topic. Generates audio overviews and summaries, and now offers sandboxed code execution for data analysis on paid tiers. Does not replace systematic search or formal synthesis.</p>
+          <p>Source-grounded chat over uploaded documents; renamed from NotebookLM in July 2026. Start with a curated set of sources on a focused topic; no universal optimal count is established. Generates audio overviews and summaries, and now offers sandboxed code execution for data analysis on eligible plans, subject to availability. Does not replace systematic search or formal synthesis.</p>
           <div class="platform-tags"><span class="platform-tag literature">Literature</span><span class="platform-tag secure">Secure (Workspace)</span></div>
         </div>
 
@@ -1091,8 +1335,8 @@ fill a row.</div>
 <section id="ethics">
   <div class="container">
     <p class="section-label">Authorship and peer review</p>
-    <h2>Local AI solves confidentiality. It does not solve accountability.</h2>
-    <p>Some uses of AI in the peer-review and writing process are highly appropriate; some are risky; and unverified generation is academic misconduct regardless of where the model runs. The spectrum below applies to any model, cloud or local.</p>
+    <h2>Local AI can reduce disclosure risks. Accountability remains human.</h2>
+    <p>Some uses of AI in the peer-review and writing process are highly appropriate; some are risky; and submitting unverified generated material risks errors and breaches of applicable research-integrity rules, regardless of where the model runs. The spectrum below applies to any model, cloud or local.</p>
 
     <table class="spectrum-table">
       <thead>
@@ -1117,9 +1361,16 @@ fill a row.</div>
         <tr>
           <td>Unverified paste-in</td>
           <td class="rating-inappropriate">Inappropriate</td>
-          <td>The author cannot vouch for accuracy, originality, or source integrity. This constitutes academic misconduct under most institutional and journal policies.</td>
+          <td>The author cannot vouch for accuracy, originality, or source integrity. Whether this constitutes misconduct depends on the conduct and applicable institutional and journal rules.</td>
         </tr>
       </tbody>
+    </table>
+
+    <h3 style="margin-top:36px">Authorship, disclosure and responsibility</h3>
+    <table class="safety-table">
+      <tr><td class="do-not">No AI authorship</td><td>AI tools cannot take accountability, manage copyright or licences, or declare conflicts of interest (<a href="https://doi.org/10.24318/cCVRZBms">COPE position statement</a>).</td></tr>
+      <tr><td class="do">Check the rule</td><td>Check the journal's disclosure rule. Describe substantive use; language-editing exceptions and the required placement of the statement vary.</td></tr>
+      <tr><td class="do">Own it</td><td>Human authors are responsible for any errors, fabricated data or ethics breaches, even if AI generated them.</td></tr>
     </table>
 
     <h3 style="margin-top:36px">Disclosure statement templates</h3>
@@ -1138,22 +1389,36 @@ fill a row.</div>
       I used [local/approved tool and version] to identify possible limitations, missing literature, and overclaims. Suggestions were independently evaluated and only incorporated after author review and verification against primary sources.
     </div>
 
+    <h3 style="margin-top:36px">AI peer review: promising, with important limits</h3>
+    <div class="card" style="margin-top:12px">
+      <p>King and Worthington (28 October 2026, preprint) compared Claude Opus 4.8 reviews with 134 paid expert pre-submission reviews of 124 manuscripts from rapidPeer. Ten manuscripts had two human reviews.</p>
+      <table class="align-table cols-even"><thead><tr><th>Outcome</th><th>Reported result</th><th>Interpretive limit</th></tr></thead><tbody>
+      <tr><td data-label="Outcome">AI judge preference</td><td data-label="Reported result">Table 3: matched prompt, 134/134 AI wins; tuned web-enabled prompt, 132/134 AI wins and 2 undecided (132/132 decided).</td><td data-label="Interpretive limit">GPT-5.5 judged both orders from reviews alone. Section 3 reports the tuned denominator; Figure 1 labels the matched result, without clearly distinguishing conditions.</td></tr>
+      <tr><td data-label="Outcome">Human editor preference</td><td data-label="Reported result">26 of 30 judgements favoured AI (Figure 1).</td><td data-label="Interpretive limit">Three editors judged the same ten pairs without reading the manuscripts; these are not 30 independent manuscript comparisons.</td></tr>
+      </tbody></table>
+      <p>The study provides evidence of favourable review assessments in this setting (132/134, or 98.5%, if the two undecided pairs remain in the denominator), not evidence that subsequent revisions improved papers or that AI should replace journal reviewers. The authors are associated with rapidPeer. Review preference, valid criticism coverage and reliability are distinct outcomes.</p>
+      <a href="https://gking.harvard.edu/files/peerless.pdf" class="card-link">Read the preprint</a>
+    </div>
+
+    <div class="warning-box">
+      <strong>Check the journal's policy, even for a local model.</strong> Cloud AI raises risks of pre-publication leakage, scooping and unauthorised training on unpublished work. Offline inference reduces external disclosure risk, but you should still check storage, logs, access and connected services. Springer Nature currently permits limited assistance with secure or institutionally approved tools while retaining independent reviewer judgement; the Royal Society requires confidentiality and acknowledgement when AI helps formulate comments. Policies differ by publisher and by use: protect manuscript confidentiality, keep your own independent judgement, and disclose as required.
+    </div>
+
     <h3 style="margin-top:36px">Non-negotiable research rules</h3>
 
     <!-- Interactive exercise -->
     <div class="exercise-box" style="margin-bottom:32px">
       <h4>Try it yourself — AI peer review of your own paper</h4>
-      <p style="margin-bottom:12px">Paste your abstract and methods section into any capable model using the prompt below. Then evaluate the output: did the model identify a real weakness? Did it fabricate a concern? How does it compare to actual reviewer feedback you have received?</p>
+      <p style="margin-bottom:12px">Using an approved environment and material you are authorised to share, paste your abstract and methods section into a capable model using the prompt below. Then evaluate the output: did the model identify a real weakness? Did it fabricate a concern? How does it compare to actual reviewer feedback you have received?</p>
       <div class="code-block" style="margin:0"><button class="copy-btn" onclick="copyBlock(this)">Copy</button>You are a sceptical methodological reviewer for an academic
-journal. Your job is to find weaknesses, not to validate.
+journal. Your job is to assess strengths and weaknesses against evidence, without manufacturing faults.
 
 Read the material below and evaluate every substantive claim
 for evidential support.
 
 Context: I am preparing a manuscript for peer-reviewed
 publication. I want conservative, evidence-grounded feedback
-before submission. I do not want encouragement — I want
-problems.
+before submission. Report genuine problems and acknowledge supported claims.
 
 === MATERIAL TO REVIEW ===
 <span class="code-placeholder">[PASTE YOUR ABSTRACT AND METHODS SECTION HERE]</span>
@@ -1175,8 +1440,9 @@ What needs checking | Suggested revision
 Support status must be one of: directly supported, partially
 supported, unsupported, not assessable.
 
-After the table, write one paragraph summarising the three
-most serious methodological issues.
+After the table, summarise up to three substantive methodological
+issues supported by the supplied material. If none are supported,
+say so; do not fill a quota.
 
 Finally: list any claims where you were uncertain about your
 own assessment and explain why. If you have no concerns about
@@ -1194,7 +1460,9 @@ a claim, do not fabricate one.</div>
     <p style="margin-top:20px;font-size:14px">
       See also:
       <a href="https://www.nature.com/nature-portfolio/editorial-policies/ai">Nature AI policy</a> ·
-      <a href="https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals">Elsevier AI policy</a>
+      <a href="https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals">Elsevier AI policy</a> ·
+      <a href="https://www.royalsociety.org/journals/ethics-policies/artificial-intelligence/">Royal Society AI policy</a> ·
+      <a href="https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers">Springer Nature: AI in peer review</a>
     </p>
   </div>
 </section>
@@ -1204,31 +1472,28 @@ a claim, do not fabricate one.</div>
   <div class="container">
     <p class="section-label">Future direction</p>
     <h2>From co-intelligence to managed agents</h2>
-    <p>The trajectory points towards a shift from back-and-forth prompting to agentic workflows, where the researcher becomes less a prompt typist and more a manager of objectives, constraints, tools, audit logs, and checkpoints. This raises the verification burden rather than removing it.</p>
+    <p>The shift from back-and-forth prompting to agentic workflows is under way: the researcher becomes less a prompt typist and more a manager of objectives, constraints, tools, audit logs and checkpoints. This raises the verification burden rather than removing it.</p>
 
     <div class="future-card">
-      <h4>Agentic research workflows</h4>
-      <p>Coding and research agents (such as those in Claude Code, Cursor, and Windsurf) can execute multi-step tasks: searching literature, writing and running code, iterating on errors. The appeal is real, but so are the risks. Agents require explicit permission boundaries, sandboxed execution environments, source-boundary constraints (preventing the agent from citing material outside a defined corpus), and human review gates at each decision point. Unsupervised agent runs that modify data or submit outputs are not currently defensible in an academic context.</p>
+      <h4>Managed agents</h4>
+      <p>Working with agents is now a present-day practice rather than a future direction; see <a href="#agents">From prompting to delegating</a> for briefs, guardrails and demonstrations. What remains open is how far ongoing, always-on agents can be trusted with living analyses or literature surveillance, and what audit trail a journal or ethics committee should expect from them.</p>
+    </div>
+
+    <div class="future-card">
+      <h4>What if we know less than we think we know?</h4>
+      <p>AI may accelerate the discovery of weaknesses in knowledge we already regard as established. Peer review is an imperfect quality-control mechanism, and publication does not establish reliability. AI could enable retrospective methodological scrutiny at much greater scale than human reviewers can manage, but AI-generated criticisms must themselves be verified.</p>
       <div class="future-example">
-        <strong>Practical example</strong>
-        A coding agent could be tasked with writing a Bayesian power analysis in R, running it, checking convergence diagnostics, and producing a summary table — but the researcher must review the model specification, prior choices, and interpretation before the output enters a protocol or manuscript.
+        <strong>An open question</strong>
+        A flaw in an individual study does not necessarily invalidate its conclusion. If verified scrutiny reveals systematic and consequential weaknesses across a body of research, how should we revise our confidence in its conclusions? AI's greatest contribution may be helping us distinguish what we know, what we think we know, and what remains to be established. Much of the organisation of science reflects human capabilities and limitations. How should we rethink problem selection, scrutiny, synthesis and research incentives when AI becomes part of that system?
       </div>
-      <div class="video-embed" style="margin-top:16px">
-        <iframe src="https://www.youtube-nocookie.com/embed/UmVRXxABh4k" title="Claude Code: SecurXamine agentic demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p class="video-caption">Demo: Claude Code building SecurXamine — an agentic coding workflow with human review gates.</p>
-      <div class="video-embed" style="margin-top:16px">
-        <iframe src="https://www.youtube-nocookie.com/embed/JI7VMckliI0" title="Codex: Bayesian 3D visualisation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p class="video-caption">Demo: OpenAI Codex generating a Bayesian 3D visualisation as an agentic task.</p>
     </div>
 
     <div class="future-card">
       <h4>Fine-tuning and low-rank adaptation (LoRA)</h4>
-      <p>LoRA allows specialisation of a foundation model for a narrow task — such as evaluating statistical claims in academic prose or classifying methodological frameworks — without the cost or data requirements of full fine-tuning. A LoRA adapter trained on 100 annotated examples can meaningfully shift model behaviour on a focused task. However, dataset quality determines everything: garbage in, confidently wrong garbage out. Licensing of the base model, evaluation against held-out test sets, and monitoring for distributional drift over time all matter. Fine-tuning is powerful and accessible, but it is not a shortcut to a reliable domain expert.</p>
+      <p>LoRA allows specialisation of a foundation model for a narrow task — such as evaluating statistical claims in academic prose or classifying methodological frameworks — while updating far fewer parameters than full fine-tuning. Training-data requirements still depend on the task. Small annotated datasets may change behaviour on focused tasks, but the required size and resulting reliability must be evaluated empirically. However, dataset quality determines everything: garbage in, confidently wrong garbage out. Licensing of the base model, evaluation against held-out test sets, and monitoring for distributional drift over time all matter. Fine-tuning is powerful and accessible, but it is not a shortcut to a reliable domain expert.</p>
       <div class="future-example">
         <strong>Practical example</strong>
-        A LoRA adapter trained on annotated statistical claims (correct vs. overclaimed vs. under-reported) can be applied to a small open-weight model to produce a manuscript screening tool. The adapter adds domain specificity; the base model provides language capability. The researcher must still validate the tool against known-good and known-bad examples before trusting its output.
+        A LoRA adapter trained on annotated statistical claims (correct vs. overclaimed vs. under-reported) can be applied to a small open-weight model to produce a manuscript screening tool. A successful adapter may add domain specificity; the base model provides language capability. The researcher must still validate the tool against known-good and known-bad examples before trusting its output.
       </div>
       <div class="video-embed" style="margin-top:16px">
         <iframe src="https://www.youtube-nocookie.com/embed/gVvhyOzFPZA" title="Ouro small thinker LoRA demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -1238,7 +1503,7 @@ a claim, do not fabricate one.</div>
 
     <div class="future-card">
       <h4>Beyond standard transformer architectures</h4>
-      <p>Current transformer limitations — finite context windows, no persistent memory, limited planning — are active research frontiers. Future systems may combine symbolic reasoning, retrieval, planning modules, and model-based generation. Mixture-of-experts architectures (already deployed in models like Qwen and Gemini) improve efficiency by activating only relevant subnetworks for a given input. State-space models and recurrent alternatives may reduce the quadratic cost of attention on long sequences. None of these architectural advances will eliminate the need for researcher verification; they will change the shape of the errors rather than removing them.</p>
+      <p>Finite context windows and limitations in reliable planning remain active research frontiers. Persistent memory can be supplied by external storage and retrieval; it is not guaranteed by the transformer architecture alone. Future systems may combine symbolic reasoning, retrieval, planning modules, and model-based generation. Mixture-of-experts architectures (already deployed in models like Qwen and Gemini) improve efficiency by activating only relevant subnetworks for a given input. State-space models and recurrent alternatives may reduce the quadratic cost of attention on long sequences. None of these architectural advances will eliminate the need for researcher verification; they will change the shape of the errors rather than removing them.</p>
     </div>
   </div>
 </section>
@@ -1248,7 +1513,7 @@ a claim, do not fabricate one.</div>
   <div class="container">
     <p class="section-label">Sources</p>
     <h2>Primary and official links</h2>
-    <p>Links were checked for this build in August 2026. Where a source is behind a paywall, the DOI or arXiv preprint is provided.</p>
+    <p>Selected sources were reviewed in December 2026. Links and product policies may change; consult the original documents. Where a source is behind a paywall, the DOI or arXiv preprint is provided.</p>
 
     <div class="source-group">
       <h3>Research method and risk</h3>
@@ -1262,8 +1527,18 @@ a claim, do not fabricate one.</div>
           <span class="source-annotation">Demonstrates positional bias: models attend more to information at the start and end of the context window, with reduced recall for middle-positioned content.</span>
         </li>
         <li>
+          <a href="https://doi.org/10.48550/arXiv.2511.05850">McKinnon, Retrieval Quality at Context Limit (preprint, 2025)</a>
+          <span class="source-annotation">Reports no middle-position disadvantage for Gemini 2.5 Flash on simple fact retrieval near the context limit. Limited to factoid questions and one model.</span>
+        </li>
+        <li><a href="https://doi.org/10.18653/v1/2025.findings-emnlp.1264">Du et al., Context Length Alone Hurts LLM Performance Despite Perfect Retrieval (Findings of EMNLP, 2025)</a><span class="source-annotation">Evidence that longer inputs can impair task performance even when retrieval succeeds.</span></li>
+        <li><a href="https://arxiv.org/abs/2310.13548">Sharma et al., Towards Understanding Sycophancy in Language Models (2023 preprint)</a><span class="source-annotation">Empirical evidence of sycophancy across five assistants and four tasks; does not validate the prompt in this guide.</span></li>
+        <li>
+          <a href="https://gking.harvard.edu/files/peerless.pdf">King &amp; Worthington, AI Article Reviews Dominate Human Peer Reviews at Their Best: Evidence and Policy Choices (preprint, 28 October 2026)</a>
+          <span class="source-annotation">Compares expert human reviews with Claude Opus 4.8 reviews for 124 manuscripts. Not yet peer reviewed; the authors run the human review service studied.</span>
+        </li>
+        <li>
           <a href="https://doi.org/10.48550/arXiv.2509.04664">Kalai, Nachum, Vempala &amp; Zhang, Why Language Models Hallucinate (2025)</a>
-          <span class="source-annotation">Shows that hallucination is a mathematical consequence of imperfect fact classification, not a fixable bug. The foundation for the verification-first approach taken throughout this guide.</span>
+          <span class="source-annotation">Argues that training and evaluation can reward plausible guessing when a model cannot distinguish truth from error, so hallucination is a structural risk to be managed rather than a bug that the next model will simply fix. The foundation for the verification-first approach taken throughout this guide.</span>
         </li>
         <li>
           <a href="https://doi.org/10.3390/ai7080311">Galitsky, Discourse Structure as an Interpretable Signal for Detecting Hallucinated Chain-of-Thought Reasoning in Large Language Models (AI, 2026)</a>
@@ -1283,6 +1558,7 @@ a claim, do not fabricate one.</div>
           <a href="https://www.anthropic.com/news/claude-text-watermark">Anthropic, How Claude's text watermark works (2026)</a>
           <span class="source-annotation">The provider's own account of the mechanism, what the watermark does and does not encode, and its stated limits on short, factual, or heavily edited text.</span>
         </li>
+        <li><a href="https://openai.com/index/eu-text-provenance/">OpenAI, Our approach to EU text provenance rules (updated December 2026)</a><span class="source-annotation">Current text watermark coverage, API opt-in and restricted detector access; detection remains probabilistic.</span></li>
         <li>
           <a href="https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content">Anthropic support: how Claude marks AI-generated content</a>
           <span class="source-annotation">Practical detail on coverage across products and output types.</span>
@@ -1292,8 +1568,8 @@ a claim, do not fabricate one.</div>
           <span class="source-annotation">The regulatory driver behind provider watermarking, supporting Article 50 of the EU AI Act. Voluntary, but shaping provider behaviour globally.</span>
         </li>
         <li>
-          <a href="https://artificialintelligenceact.eu/transparency-rules-article-50/">EU AI Act, Article 50 transparency obligations</a>
-          <span class="source-annotation">The underlying legal requirement for marking synthetic content in machine-readable form.</span>
+          <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">EU AI Act, Regulation (EU) 2024/1689, Article 50</a>
+          <span class="source-annotation">Article 50 distinguishes providers’ machine-readable marking duties from deployers’ disclosure duties, with exceptions and qualifications; it does not require one particular watermarking technique.</span>
         </li>
         <li>
           <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">Google, NotebookLM is now Gemini Notebook (July 2026)</a>
@@ -1303,8 +1579,11 @@ a claim, do not fabricate one.</div>
     </div>
 
     <div class="source-group">
-      <h3>Security and enterprise AI</h3>
+      <h3>Publication policy, security and enterprise AI</h3>
       <ul class="source-list">
+        <li><a href="https://doi.org/10.24318/cCVRZBms">COPE, Authorship and AI tools position statement</a></li>
+        <li><a href="https://www.royalsociety.org/journals/ethics-policies/artificial-intelligence/">Royal Society, Artificial intelligence journal ethics policy</a></li>
+        <li><a href="https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers">Springer Nature, AI use in peer review</a></li>
         <li><a href="https://openai.com/business-data">OpenAI business data privacy</a></li>
         <li><a href="https://learn.microsoft.com/en-us/copilot/privacy-and-protections">Microsoft 365 Copilot Chat privacy</a></li>
         <li><a href="https://support.google.com/docs/answer/14615114?hl=en">Gemini in Workspace data protection</a></li>
@@ -1318,6 +1597,8 @@ a claim, do not fabricate one.</div>
     <div class="source-group">
       <h3>Tools and local AI</h3>
       <ul class="source-list">
+        <li><a href="https://openai.com/index/introducing-dots/">OpenAI, Introducing dots (September 2026; updated November 2026)</a> <span class="source-annotation">An example of an always-on commercial agent. Availability varies by plan and region.</span></li>
+        <li><a href="https://github.com/Tony-Myers/academic-manuscript-reviewer">Academic manuscript reviewer (GitHub)</a> <span class="source-annotation">Public version of the local, evidence-anchored reviewer described in the workflow section.</span></li>
         <li><a href="https://elicit.com/">Elicit</a> <span class="source-annotation">AI-assisted literature review and evidence extraction.</span></li>
         <li><a href="https://scite.ai/">Scite</a> <span class="source-annotation">Citation context analysis: supporting, contrasting, mentioning.</span></li>
         <li><a href="https://www.rayyan.ai/">Rayyan</a> <span class="source-annotation">Systematic review screening and management.</span></li>
@@ -1352,18 +1633,22 @@ a claim, do not fabricate one.</div>
 // ── Copy button ──
 function copyBlock(btn){
   const block=btn.parentElement;
-  const text=block.textContent.replace('Copy','').trim();
+  const content=block.cloneNode(true);
+  content.querySelectorAll('.copy-btn').forEach(b=>b.remove());
+  const text=content.textContent.trim();
+  const reset=()=>setTimeout(()=>btn.textContent='Copy',1500);
+  if(!navigator.clipboard){btn.textContent='Select text to copy';reset();return;}
   navigator.clipboard.writeText(text).then(()=>{
-    btn.textContent='Copied';
-    setTimeout(()=>btn.textContent='Copy',1500);
-  });
+    btn.textContent='Copied';reset();
+  }).catch(()=>{btn.textContent='Select text to copy';reset();});
 }
 
 // ── Tab switching ──
 function switchTab(e,tag){
   // Update buttons
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');
+  e.currentTarget.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.setAttribute('aria-selected',b===e.currentTarget);b.tabIndex=b===e.currentTarget?0:-1;});
 
   // Show correct panel
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -1384,6 +1669,27 @@ function switchTab(e,tag){
   });
   panel.classList.add('active');
 }
+
+// Accessible tab state and keyboard navigation.
+const tabButtons=[...document.querySelectorAll('.tab-btn')];
+tabButtons.forEach((btn,i)=>{
+  const tag=['all','secure','literature','analysis','local'][i];
+  btn.id='tab-'+tag;
+  btn.setAttribute('aria-controls','panel-'+tag);
+  btn.setAttribute('aria-selected',i===0?'true':'false');
+  btn.tabIndex=i===0?0:-1;
+  const panel=document.getElementById('panel-'+tag);
+  panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',btn.id);
+  btn.addEventListener('keydown',e=>{
+    let next;
+    if(e.key==='ArrowRight')next=(i+1)%tabButtons.length;
+    else if(e.key==='ArrowLeft')next=(i+tabButtons.length-1)%tabButtons.length;
+    else if(e.key==='Home')next=0;
+    else if(e.key==='End')next=tabButtons.length-1;
+    else return;
+    e.preventDefault();tabButtons[next].focus();tabButtons[next].click();
+  });
+});
 
 // ── Scroll spy ──
 (function(){
@@ -1410,6 +1716,7 @@ function switchTab(e,tag){
 document.querySelectorAll('.nav-links a').forEach(a=>{
   a.addEventListener('click',()=>{
     document.querySelector('.nav-links').classList.remove('open');
+    document.querySelector('.nav-hamburger').setAttribute('aria-expanded','false');
   });
 });
 </script>
